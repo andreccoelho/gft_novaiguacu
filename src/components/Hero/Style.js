@@ -3,52 +3,48 @@ import { display } from "../UI/Style";
 
 const HeroSection = styled.section`
   position: relative;
-  min-height: min(calc(100vh - var(--header-h) - 48px), 680px);
+  min-height: min(calc(100vh - var(--header-h) - 48px), 620px);
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   color: var(--white);
   overflow: hidden;
   background: var(--ink);
 
-  @media (max-width: 600px) { min-height: 0; }
+  /* Celular: foto em cima e texto embaixo, sem nada sobre a foto. */
+  @media (max-width: 600px) {
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
 `;
 
-// Foto à direita, escurecida, com a borda esquerda se dissolvendo no fundo escuro.
+// Foto à direita, sem escurecer; só a borda esquerda se dissolve no fundo.
 const Photo = styled.img`
   position: absolute;
   top: 0;
   right: 0;
-  width: min(56%, 800px);
+  width: 50%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 30%;
-  filter: brightness(.6) saturate(.9);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  object-position: 50% 22%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%);
 
-  @media (max-width: 860px) {
+  @media (max-width: 600px) {
+    position: static;
+    display: block;
     width: 100%;
-    filter: brightness(.5) saturate(.9);
+    height: auto;
+    aspect-ratio: 1 / 1;
     -webkit-mask-image: none;
     mask-image: none;
-  }
-`;
-
-const Scrim = styled.div`
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(17, 23, 20, .7) 0%, rgba(17, 23, 20, 0) 38%);
-
-  @media (max-width: 860px) {
-    background: linear-gradient(180deg, rgba(17, 23, 20, .2) 0%, rgba(17, 23, 20, .45) 45%, var(--ink) 100%);
   }
 `;
 
 const Content = styled.div`
   position: relative;
   width: 100%;
-  padding-top: 64px;
-  padding-bottom: 40px;
+  padding: 40px 0;
   animation: heroIn .9s cubic-bezier(.2, .7, .2, 1) both;
 
   @keyframes heroIn {
@@ -56,75 +52,77 @@ const Content = styled.div`
     to { opacity: 1; transform: none; }
   }
 
-  @media (max-width: 600px) { padding-top: 40px; padding-bottom: 24px; }
+  @media (max-width: 600px) { padding: 20px 0 24px; }
+`;
+
+// Texto restrito à metade esquerda para não invadir a foto.
+const Column = styled.div`
+  max-width: 46%;
+  @media (max-width: 600px) { max-width: none; }
 `;
 
 const Copy = styled.div`
-  max-width: 600px;
-
   p.eyebrow {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: .12em;
-    color: var(--white);
-    opacity: .85;
-    margin: 0 0 14px;
+    color: var(--green-l);
+    margin: 0 0 10px;
   }
 
   h1 {
     ${display}
-    font-size: clamp(34px, 5vw, 60px);
-    line-height: 1.05;
+    font-size: clamp(26px, 3.2vw, 42px);
+    line-height: 1.12;
     text-wrap: balance;
   }
 
   p.sub {
-    font-size: clamp(17px, 1.8vw, 20px);
-    color: #E6EBE8;
-    max-width: 560px;
-    margin: 16px 0 24px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--muted-d);
+    max-width: 440px;
+    margin: 12px 0 22px;
   }
 
   @media (max-width: 600px) {
-    p.eyebrow { font-size: 12px; }
-    p.sub { margin: 12px 0 18px; }
+    p.sub { font-size: 15px; margin: 8px 0 16px; }
   }
 `;
 
 const Ctas = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   @media (max-width: 600px) { gap: 8px; a { width: 100%; min-height: 46px; } }
 `;
 
 const Stats = styled.dl`
   display: grid;
-  grid-template-columns: repeat(4, max-content);
-  gap: 16px 48px;
-  margin: 36px 0 0;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, .22);
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 14px 16px;
+  max-width: 480px;
+  margin: 28px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, .18);
 
-  div { display: flex; flex-direction: column-reverse; }
-  dt { font-size: 14px; color: #D3DAD6; }
+  div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  dt { font-size: 12px; line-height: 1.4; color: var(--muted-d); }
   dd {
     margin: 0 0 2px;
     font-family: var(--font-display);
-    font-size: 26px;
+    font-size: 20px;
     line-height: 1.1;
     font-weight: 600;
   }
 
   @media (max-width: 600px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 16px;
-    margin-top: 20px;
-    padding-top: 16px;
-    dd { font-size: 22px; }
-    dt { font-size: 13px; }
+    gap: 10px 16px;
+    margin-top: 18px;
+    padding-top: 14px;
   }
 `;
 
-export { HeroSection, Photo, Scrim, Content, Copy, Ctas, Stats };
+export { HeroSection, Photo, Content, Column, Copy, Ctas, Stats };

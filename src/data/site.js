@@ -17,6 +17,9 @@ export const WHATSAPP_URL = WHATSAPP
   : `https://wa.me/?text=${encodeURIComponent(MSG)}`;
 export const WHATSAPP_LABEL = WHATSAPP ? `+${WHATSAPP}` : "Enviar mensagem";
 
+const MSG_FEMININA = "Olá! Vim pelo site e quero saber mais sobre o Jiu-Jitsu feminino na GFTeam Nova Iguaçu.";
+export const WHATSAPP_FEMININO_URL = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MSG_FEMININA)}`;
+
 export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ENDERECO || "GFTeam Nova Iguaçu")}`;
 export const MAPS_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(ENDERECO)}&output=embed`;
 
@@ -25,8 +28,10 @@ export const foto = (nome) => `imagens/fotos/${nome}.jpg`;
 export const NAV = [
   { id: "sobre", label: "Sobre" },
   { id: "turmas", label: "Turmas" },
+  { id: "feminino", label: "Feminino" },
   { id: "professores", label: "Professores" },
   { id: "galeria", label: "Galeria" },
+  { id: "avaliacoes", label: "Avaliações" },
   { id: "contato", label: "Contato" },
 ];
 
@@ -50,6 +55,14 @@ export const DIFERENCIAIS = [
   { icone: "coracao", titulo: "Aberta a todo mundo", texto: "Inclusive alunos com deficiência ou necessidades específicas." },
   { icone: "escudo", titulo: "Cada um no seu ritmo", texto: "Disciplina, respeito e autonomia, com atenção a cada aluno." },
   { icone: "trofeu", titulo: "Professores que competem", texto: "Pódios no Mundial, no Pan-Americano e no Sul-Americano IBJJF." },
+];
+
+// Por que o Jiu-Jitsu é importante para as mulheres.
+export const FEMININO = [
+  { icone: "escudo", titulo: "Defesa pessoal", texto: "Técnicas de alavanca, controle e saída de agarrões, pensadas para lidar com quem é maior ou mais forte." },
+  { icone: "pessoa", titulo: "Autoconfiança", texto: "Cada técnica aprendida mostra do que você é capaz, dentro e fora do tatame." },
+  { icone: "coracao", titulo: "Corpo e mente", texto: "O treino trabalha força, resistência e concentração, e é um tempo reservado para você." },
+  { icone: "trofeu", titulo: "Mulheres que se apoiam", texto: "Treinar entre mulheres cria troca, incentivo e referências para continuar evoluindo." },
 ];
 
 // Alunos ativos e faixas-pretas formadas já aparecem no topo (HERO_STATS).
@@ -86,45 +99,59 @@ export const PROFESSORES = [
 ];
 
 // Cada aba junta a descrição e os horários das turmas.
-// Cada aula: [turma, dias, horário]. Horário vazio = não há hora fixa.
+// Mantenha cada lista em ordem de horário. Hora vazia = aula com horário agendado.
+export const DIAS = [
+  { id: "seg", curto: "Seg", nome: "segunda" },
+  { id: "ter", curto: "Ter", nome: "terça" },
+  { id: "qua", curto: "Qua", nome: "quarta" },
+  { id: "qui", curto: "Qui", nome: "quinta" },
+  { id: "sex", curto: "Sex", nome: "sexta" },
+];
+
 export const CATEGORIAS = [
   {
     id: "kids", label: "Kids", titulo: "Jiu-Jitsu Baby e Infantil", texto: "A partir de 2 anos e meio.",
     img: "turma-baby-infantil", alt: "Turma infantil de Jiu-Jitsu sentada no tatame, crianças sorrindo de kimono branco, rosa e azul", pos: "50% 65%",
-    turmas: [
-      { titulo: "Jiu-Jitsu Baby", publico: "A partir de 2 anos e meio", aulas: [["Turma 1", "Ter e qui", "18h"], ["Turma 2", "Qua e sex", "18h"]] },
-      { titulo: "Infantil 1", publico: "7 a 11 anos", aulas: [["Noite", "Seg, qua e sex", "19h"]] },
-      { titulo: "Jiu-Jitsu + Psicomotricidade", publico: "Com horário agendado", aulas: [["Horário agendado", "Seg e qua", ""]] },
+    horarios: [
+      { hora: "18h", turma: "Jiu-Jitsu Baby · Turma 1", detalhe: "A partir de 2 anos e meio", dias: ["ter", "qui"] },
+      { hora: "18h", turma: "Jiu-Jitsu Baby · Turma 2", detalhe: "A partir de 2 anos e meio", dias: ["qua", "sex"] },
+      { hora: "19h", turma: "Infantil 1", detalhe: "7 a 11 anos", dias: ["seg", "qua", "sex"] },
+      { hora: "", turma: "Jiu-Jitsu + Psicomotricidade", detalhe: "Horário agendado", dias: ["seg", "qua"] },
     ],
   },
   {
     id: "teen", label: "Teen", titulo: "Turma Teen", texto: "Três treinos por semana, à noite.",
     img: "turma-teen", alt: "Turma teen da GFTeam Nova Iguaçu de kimono, com faixas amarela, laranja e verde", pos: "50% 60%",
-    turmas: [
-      { titulo: "Turma Teen", publico: "12 a 15 anos", aulas: [["Noite", "Seg e qua", "20h"], ["Noite", "Sex", "19h"]] },
+    horarios: [
+      { hora: "19h", turma: "Turma Teen", detalhe: "12 a 15 anos", dias: ["sex"] },
+      { hora: "20h", turma: "Turma Teen", detalhe: "12 a 15 anos", dias: ["seg", "qua"] },
     ],
   },
   {
     id: "adulto", label: "Adulto", titulo: "Jiu-Jitsu Adulto", texto: "Kimono e NoGi, de manhã, à tarde e à noite.",
     img: "turma-adulto", alt: "Turma adulta de Jiu-Jitsu reunida de kimono diante do brasão da GFTeam", pos: "50% 60%",
-    turmas: [
-      { titulo: "Manhã e tarde", publico: "", aulas: [["Manhã", "Seg, qua e sex", "7h"], ["Tarde", "Seg, qua e sex", "16h"]] },
-      { titulo: "Noite", publico: "", aulas: [["Kimono", "Seg e qua", "21h"], ["NoGi", "Qui", "19h"], ["Kimono", "Qui", "21h"]] },
+    horarios: [
+      { hora: "7h", turma: "Jiu-Jitsu Adulto", detalhe: "Manhã", dias: ["seg", "qua", "sex"] },
+      { hora: "16h", turma: "Jiu-Jitsu Adulto", detalhe: "Tarde", dias: ["seg", "qua", "sex"] },
+      { hora: "19h", turma: "NoGi", detalhe: "Sem kimono", dias: ["qui"] },
+      { hora: "21h", turma: "Kimono", detalhe: "Noite", dias: ["seg", "ter", "qua", "qui"] },
     ],
   },
   {
     id: "feminina", label: "Feminina", titulo: "Turma Feminina", texto: "Jiu-Jitsu só para mulheres.",
     img: "turma-feminina", alt: "Turma feminina de Jiu-Jitsu com a professora Valéria e alunas de várias faixas", pos: "50% 62%",
-    turmas: [
-      { titulo: "Turma Feminina", publico: "", aulas: [["Noite", "Ter e qui", "20h"]] },
+    horarios: [
+      { hora: "20h", turma: "Turma Feminina", detalhe: "Noite", dias: ["ter", "qui"] },
     ],
   },
   {
     id: "outras", label: "Muay Thai e Cross Fight", titulo: "Muay Thai e Cross Fight", texto: "Muay Thai a partir de 8 anos. Cross Fight em breve.",
     img: "muay-thai", alt: "Duas alunas de Muay Thai com luvas, em posição de guarda, sorrindo na academia", pos: "50% 55%",
-    turmas: [
-      { titulo: "Muay Thai", publico: "A partir de 8 anos", aulas: [["Noite", "Ter", "19h"], ["Noite", "Sex", "20h"], ["Manhã", "Qua e sex", "8h"]] },
-      { titulo: "Cross Fight", publico: "Funcional", emBreve: true, aulas: [] },
+    horarios: [
+      { hora: "8h", turma: "Muay Thai", detalhe: "A partir de 8 anos", dias: ["qua", "sex"] },
+      { hora: "19h", turma: "Muay Thai", detalhe: "A partir de 8 anos", dias: ["ter"] },
+      { hora: "20h", turma: "Muay Thai", detalhe: "A partir de 8 anos", dias: ["sex"] },
+      { turma: "Cross Fight", detalhe: "Treino funcional", emBreve: true },
     ],
   },
 ];

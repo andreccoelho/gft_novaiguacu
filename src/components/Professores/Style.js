@@ -18,7 +18,7 @@ const Card = styled.article`
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  @media (max-width: 600px) { grid-template-columns: 112px minmax(0, 1fr); }
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
 `;
 
 const Photo = styled.div`
@@ -33,7 +33,12 @@ const Photo = styled.div`
     object-fit: cover;
     object-position: 50% 0%;
   }
-  @media (max-width: 600px) { min-height: 100%; }
+  /* Celular: foto na largura toda, mostrando rosto e tronco. */
+  @media (max-width: 600px) {
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    img { object-position: 50% 3%; }
+  }
 `;
 
 const Body = styled.div`
@@ -75,9 +80,8 @@ const Body = styled.div`
   }
 
   @media (max-width: 600px) {
-    padding: 14px 14px 6px;
-    h3 { font-size: 20px; }
-    li { font-size: 13px; }
+    padding: 16px 16px 6px;
+    h3 { font-size: 22px; }
   }
 `;
 

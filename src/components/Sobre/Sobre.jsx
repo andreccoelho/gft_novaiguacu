@@ -56,7 +56,7 @@ const Sobre = () => (
         ))}
       </Numbers>
 
-      {/* TODO: depoimentos de alunos ou responsáveis (adicionar quando houver os textos) */}
+
     </Wrap>
   </Section>
 );

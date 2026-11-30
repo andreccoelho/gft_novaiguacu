@@ -11,6 +11,7 @@ const GlobalStyle = createGlobalStyle`
     --green-t: #EAF4EE;
     --green-l: #7FD1A3;
     --yellow: #FFD100;
+    --pink: #FF7AB6;
     --muted: #56605B;
     --muted-d: #AEB8B2;
     --radius: 12px;

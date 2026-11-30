@@ -67,7 +67,7 @@ const Nav = styled.nav`
     &[aria-current] { color: var(--green); background: var(--green-t); }
   }
   > a[data-cta] { margin-left: 8px; }
-  @media (max-width: 860px) { display: none; }
+  @media (max-width: 1100px) { display: none; }
 `;
 
 const MenuButton = styled.button`
@@ -82,12 +82,12 @@ const MenuButton = styled.button`
   align-items: center;
   justify-content: center;
   &:hover { background: var(--paper); }
-  @media (max-width: 860px) { display: inline-flex; }
+  @media (max-width: 1100px) { display: inline-flex; }
 `;
 
 const MobileNav = styled.nav`
   display: none;
-  @media (max-width: 860px) {
+  @media (max-width: 1100px) {
     display: grid;
     padding: 4px 24px 16px;
     background: var(--white);

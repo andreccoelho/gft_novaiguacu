@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
-import { Tabs, Tab, Panel, Photo, Info, List, Turma, Cta } from "./Style";
+import { Tabs, Tab, Panel, Photo, Info, Cta } from "./Style";
+import Quadro from "./Quadro";
 import { Section, Wrap, Eyebrow, H2, H3, Lead, Button } from "../UI/Style";
 import Icon from "../Icon/Icon";
 import { CATEGORIAS, WHATSAPP_URL, foto } from "../../data/site";
@@ -65,25 +66,7 @@ const Turmas = () => {
             <Info>
               <H3>{c.titulo}</H3>
               <p className="desc">{c.texto}</p>
-              <List>
-                {c.turmas.map((t) => (
-                  <Turma key={t.titulo}>
-                    <h4>{t.titulo}{t.publico && <span>{t.publico}</span>}</h4>
-                    {t.emBreve ? (
-                      <p className="soon">Em breve</p>
-                    ) : (
-                      <ul>
-                        {t.aulas.map(([nome, dias, hora]) => (
-                          <li key={nome + dias + hora}>
-                            <span>{nome}<small>{dias}</small></span>
-                            {hora && <b>{hora}</b>}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </Turma>
-                ))}
-              </List>
+              <Quadro horarios={c.horarios} />
               <Cta>
                 <Button $small href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                   <Icon name="whatsapp" size={18} />
