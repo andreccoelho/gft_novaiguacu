@@ -27,18 +27,7 @@ const Brand = styled.a`
   &:hover { color: var(--ink); }
 `;
 
-// TODO: substituir pelo arquivo oficial do logo (public/imagens/logo.svg)
-const BrandMark = styled.span`
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1.5px dashed #B9C2BD;
-  display: grid;
-  place-items: center;
-  font: 600 9px/1 var(--font);
-  color: #8A948F;
-`;
-
+// TODO: quando houver o logo oficial (public/imagens/logo.svg), incluir ao lado do nome.
 const BrandName = styled.span`
   font-family: var(--font-display);
   font-weight: 700;
@@ -71,6 +60,7 @@ const Nav = styled.nav`
     border-radius: 8px;
     transition: color .2s;
     &:hover { color: var(--ink); }
+    &[aria-current] { color: var(--green); background: var(--green-t); }
   }
   > a[data-cta] { margin-left: 8px; }
   @media (max-width: 860px) { display: none; }
@@ -106,8 +96,9 @@ const MobileNav = styled.nav`
       padding: 14px 0;
       border-bottom: 1px solid var(--line);
       &:last-child { border-bottom: 0; }
+      &[aria-current] { color: var(--green); font-weight: 600; }
     }
   }
 `;
 
-export { Top, Bar, Brand, BrandMark, BrandName, Nav, MenuButton, MobileNav };
+export { Top, Bar, Brand, BrandName, Nav, MenuButton, MobileNav };

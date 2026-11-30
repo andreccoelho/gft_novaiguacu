@@ -1,4 +1,4 @@
-import { Grid, Item, Foot } from "./Style";
+import { Head, Grid, Item } from "./Style";
 import { Section, Wrap, Eyebrow, H2, Button } from "../UI/Style";
 import Icon from "../Icon/Icon";
 import { GALERIA, INSTAGRAM_URL, foto } from "../../data/site";
@@ -6,14 +6,21 @@ import { GALERIA, INSTAGRAM_URL, foto } from "../../data/site";
 const Galeria = () => (
   <Section id="galeria" $alt>
     <Wrap>
-      <div className="reveal">
-        <Eyebrow>Galeria</Eyebrow>
-        <H2>Por dentro da academia</H2>
-      </div>
+      <Head className="reveal">
+        <div>
+          <Eyebrow>Galeria</Eyebrow>
+          <H2>Por dentro da academia</H2>
+        </div>
+        {/* TODO: incluir vídeos curtos em MP4 comprimido */}
+        <Button $small href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+          <Icon name="instagram" size={18} />
+          Mais no Instagram
+        </Button>
+      </Head>
 
-      <Grid>
+      <Grid className="reveal" tabIndex={0} role="group" aria-label="Fotos da academia">
         {GALERIA.map((g) => (
-          <Item key={g.img} className={`reveal ${g.span || ""}`}>
+          <Item key={g.img} className={g.span}>
             <img
               src={foto(g.img)}
               alt={g.alt}
@@ -23,15 +30,6 @@ const Galeria = () => (
           </Item>
         ))}
       </Grid>
-
-      <Foot className="reveal">
-        {/* TODO: incluir vídeos curtos em MP4 comprimido */}
-        <p>Vídeos de treinos e eventos no nosso Instagram.</p>
-        <Button $small href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-          <Icon name="instagram" size={18} />
-          Ver no Instagram
-        </Button>
-      </Foot>
     </Wrap>
   </Section>
 );

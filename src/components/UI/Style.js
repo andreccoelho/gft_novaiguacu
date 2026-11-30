@@ -3,7 +3,7 @@ import styled, { css } from "styled-components";
 // Blocos reutilizados por todas as seções.
 
 const Section = styled.section`
-  padding: 112px 0;
+  padding: 72px 0;
   ${({ $alt }) => $alt && css`
     background: var(--white);
     border-top: 1px solid var(--line);
@@ -13,8 +13,8 @@ const Section = styled.section`
     background: var(--ink);
     color: var(--white);
   `}
-  @media (max-width: 860px) { padding: 80px 0; }
-  @media (max-width: 600px) { padding: 64px 0; }
+  @media (max-width: 860px) { padding: 56px 0; }
+  @media (max-width: 600px) { padding: 44px 0; }
 `;
 
 const Wrap = styled.div`
@@ -30,7 +30,7 @@ const Eyebrow = styled.p`
   text-transform: uppercase;
   letter-spacing: .12em;
   color: ${({ $dark }) => ($dark ? "var(--green-l)" : "var(--green)")};
-  margin: 0 0 14px;
+  margin: 0 0 8px;
 `;
 
 const display = css`
@@ -42,7 +42,7 @@ const display = css`
 
 const H2 = styled.h2`
   ${display}
-  font-size: clamp(32px, 4.2vw, 50px);
+  font-size: clamp(28px, 3.4vw, 40px);
 `;
 
 const H3 = styled.h3`
@@ -54,7 +54,7 @@ const Lead = styled.p`
   font-size: 18px;
   color: ${({ $dark }) => ($dark ? "var(--muted-d)" : "var(--muted)")};
   max-width: 620px;
-  margin: 18px 0 0;
+  margin: 8px 0 0;
 `;
 
 const Button = styled.a`
@@ -91,12 +91,4 @@ const Button = styled.a`
   }}
 `;
 
-const Placeholder = styled.div`
-  border: 1.5px dashed ${({ $dark }) => ($dark ? "rgba(255,255,255,.2)" : "#CBD2CE")};
-  border-radius: var(--radius);
-  padding: 22px;
-  color: ${({ $dark }) => ($dark ? "var(--muted-d)" : "var(--muted)")};
-  font-size: 14px;
-`;
-
-export { Section, Wrap, Eyebrow, H2, H3, Lead, Button, Placeholder, display };
+export { Section, Wrap, Eyebrow, H2, H3, Lead, Button, display };

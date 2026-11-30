@@ -3,14 +3,14 @@ import { display } from "../UI/Style";
 
 const HeroSection = styled.section`
   position: relative;
-  min-height: min(88vh, 820px);
+  min-height: min(calc(100vh - var(--header-h) - 48px), 680px);
   display: flex;
   align-items: flex-end;
   color: var(--white);
   overflow: hidden;
   background: var(--ink);
 
-  @media (max-width: 600px) { min-height: 86vh; }
+  @media (max-width: 600px) { min-height: 0; }
 `;
 
 // Foto à direita, escurecida, com a borda esquerda se dissolvendo no fundo escuro.
@@ -47,8 +47,8 @@ const Scrim = styled.div`
 const Content = styled.div`
   position: relative;
   width: 100%;
-  padding-top: 140px;
-  padding-bottom: 80px;
+  padding-top: 64px;
+  padding-bottom: 40px;
   animation: heroIn .9s cubic-bezier(.2, .7, .2, 1) both;
 
   @keyframes heroIn {
@@ -56,7 +56,7 @@ const Content = styled.div`
     to { opacity: 1; transform: none; }
   }
 
-  @media (max-width: 600px) { padding-bottom: 48px; }
+  @media (max-width: 600px) { padding-top: 40px; padding-bottom: 24px; }
 `;
 
 const Copy = styled.div`
@@ -74,7 +74,7 @@ const Copy = styled.div`
 
   h1 {
     ${display}
-    font-size: clamp(40px, 6vw, 72px);
+    font-size: clamp(34px, 5vw, 60px);
     line-height: 1.05;
   }
 
@@ -82,7 +82,12 @@ const Copy = styled.div`
     font-size: clamp(17px, 1.8vw, 20px);
     color: #E6EBE8;
     max-width: 560px;
-    margin: 22px 0 34px;
+    margin: 16px 0 24px;
+  }
+
+  @media (max-width: 600px) {
+    p.eyebrow { font-size: 12px; }
+    p.sub { margin: 12px 0 18px; }
   }
 `;
 
@@ -90,15 +95,15 @@ const Ctas = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  @media (max-width: 600px) { a { width: 100%; } }
+  @media (max-width: 600px) { gap: 8px; a { width: 100%; min-height: 46px; } }
 `;
 
 const Stats = styled.dl`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 48px;
-  margin: 56px 0 0;
-  padding-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: 16px 48px;
+  margin: 36px 0 0;
+  padding-top: 20px;
   border-top: 1px solid rgba(255, 255, 255, .22);
 
   div { display: flex; flex-direction: column-reverse; }
@@ -106,12 +111,19 @@ const Stats = styled.dl`
   dd {
     margin: 0 0 2px;
     font-family: var(--font-display);
-    font-size: 28px;
+    font-size: 26px;
     line-height: 1.1;
     font-weight: 600;
   }
 
-  @media (max-width: 600px) { gap: 24px 32px; }
+  @media (max-width: 600px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+    margin-top: 20px;
+    padding-top: 16px;
+    dd { font-size: 22px; }
+    dt { font-size: 13px; }
+  }
 `;
 
 export { HeroSection, Photo, Scrim, Content, Copy, Ctas, Stats };

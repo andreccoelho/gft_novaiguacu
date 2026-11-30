@@ -16,7 +16,7 @@ const GlobalStyle = createGlobalStyle`
     --radius: 12px;
     --font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-display: "Inter Tight", Inter, system-ui, sans-serif;
-    --header-h: 72px;
+    --header-h: 64px;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -56,15 +56,6 @@ const GlobalStyle = createGlobalStyle`
     position: fixed; top: 8px; left: 8px; z-index: 100;
     width: auto; height: auto; margin: 0; padding: 10px 16px; clip: auto;
     background: var(--white); color: var(--ink); border-radius: 8px;
-  }
-
-  /* Placeholder visível para conteúdo que ainda falta */
-  .ph {
-    background: #FFF4C2;
-    color: #5C4A00;
-    border-radius: 4px;
-    padding: 0 4px;
-    font-weight: 600;
   }
 
   /* Fade-in no scroll (ver hooks/useReveal.js) */

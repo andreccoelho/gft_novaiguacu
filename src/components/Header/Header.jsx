@@ -1,25 +1,27 @@
 import { useState } from "react";
-import { Top, Bar, Brand, BrandMark, BrandName, Nav, MenuButton, MobileNav } from "./Style";
+import { Top, Bar, Brand, BrandName, Nav, MenuButton, MobileNav } from "./Style";
 import { Wrap, Button } from "../UI/Style";
+import useActiveSection from "../../hooks/useActiveSection";
 import Icon from "../Icon/Icon";
 import { NAV, WHATSAPP_URL } from "../../data/site";
 
 const Header = () => {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const active = useActiveSection(NAV.map((n) => n.id));
+  const current = (id) => (active === id ? "location" : undefined);
 
   return (
     <Top>
       <Wrap>
         <Bar>
           <Brand href="#inicio" aria-label="GFTeam Nova Iguaçu, voltar ao início" onClick={close}>
-            <BrandMark aria-hidden="true">LOGO</BrandMark>
             <BrandName>GFTeam<small>Nova Iguaçu</small></BrandName>
           </Brand>
 
           <Nav aria-label="Navegação principal">
-            {NAV.filter((n) => !n.mobileOnly).map((n) => (
-              <a key={n.id} href={`#${n.id}`}>{n.label}</a>
+            {NAV.map((n) => (
+              <a key={n.id} href={`#${n.id}`} aria-current={current(n.id)}>{n.label}</a>
             ))}
             <Button data-cta $small href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
               Aula experimental
@@ -41,7 +43,7 @@ const Header = () => {
       {open && (
         <MobileNav id="menu-mobile" aria-label="Menu">
           {NAV.map((n) => (
-            <a key={n.id} href={`#${n.id}`} onClick={close}>{n.label}</a>
+            <a key={n.id} href={`#${n.id}`} aria-current={current(n.id)} onClick={close}>{n.label}</a>
           ))}
         </MobileNav>
       )}

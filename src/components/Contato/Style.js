@@ -3,50 +3,49 @@ import styled from "styled-components";
 const Grid = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 40px;
-  margin-top: 48px;
-  @media (max-width: 860px) { grid-template-columns: 1fr; }
+  gap: 48px;
+  align-items: center;
+  @media (max-width: 860px) { grid-template-columns: 1fr; gap: 28px; }
 `;
 
-// TODO: trocar pelo mapa incorporado (iframe do Google Maps) quando o endereço for confirmado.
-const MapBox = styled.div`
-  min-height: 380px;
+const Intro = styled.div`
+  > a { margin-top: 24px; }
+  @media (max-width: 600px) { > a { width: 100%; } }
+`;
+
+const MapBox = styled.iframe`
+  display: block;
+  width: 100%;
+  height: 300px;
+  margin-top: 32px;
+  border: 0;
   border-radius: var(--radius);
-  background: #1A221E;
-  border: 1.5px dashed rgba(255, 255, 255, .2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 32px;
-  color: var(--green-l);
-  p { color: var(--muted-d); font-size: 15px; margin: 10px 0 20px; }
-  .ph { background: rgba(255, 209, 0, .16); color: #FFE680; }
 `;
 
 const Cards = styled.div`
   display: grid;
-  gap: 12px;
-  align-content: start;
+  gap: 10px;
 `;
 
 const ContactCard = styled.a`
   display: grid;
-  grid-template-columns: 44px 1fr auto;
-  gap: 16px;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 14px;
   align-items: center;
   background: rgba(255, 255, 255, .04);
   border: 1px solid rgba(255, 255, 255, .1);
   border-radius: var(--radius);
-  padding: 16px 18px;
+  padding: 12px 16px;
   color: var(--white);
   text-decoration: none;
+  line-height: 1.45;
   transition: border-color .2s;
-  &:hover { border-color: rgba(255, 255, 255, .35); color: var(--white); }
+  &:hover { color: var(--white); }
+  &[href]:hover { border-color: rgba(255, 255, 255, .35); }
 
   .ic {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     border-radius: 10px;
     display: grid;
     place-items: center;
@@ -55,12 +54,6 @@ const ContactCard = styled.a`
   }
   b { display: block; font-size: 15px; font-weight: 600; }
   small { display: block; color: var(--muted-d); font-size: 14px; }
-  .arr { color: var(--muted-d); }
-
-  @media (max-width: 600px) {
-    grid-template-columns: 44px 1fr;
-    .arr { display: none; }
-  }
 `;
 
-export { Grid, MapBox, Cards, ContactCard };
+export { Grid, Intro, MapBox, Cards, ContactCard };
