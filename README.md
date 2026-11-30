@@ -1,27 +1,41 @@
-# React Base Project
+# GFTeam Nova Iguaçu — Site institucional
 
-Esse é um projeto de uma aplicação base usando React e Firebase construído com motivações didáticas.
+Site one-page da GFTeam Nova Iguaçu, feito em React (webpack + styled-components) sobre a base do projeto.
 
+## Rodar localmente
 
-## Dependências
+```bash
+npm install
+npm start          # abre em http://localhost:3000
+```
 
-- https://nodejs.org/en : Necessário para rodar o projeto localmente.
-- https://git-scm.com/ : Necessário para versionar as modificações no projeto.
+(`npm run start-windows` e `npm run start-linux` continuam funcionando.)
 
+## Build e publicação
 
-## Instalação
+```bash
+npm run build      # gera a pasta build/
+npm run deploy     # publica no GitHub Pages (branch gh-pages)
+```
 
-1. Faça um fork do repositório em sua conta no gitlab, github, ou outro serviço semelhante que use o git como ferramente de versionamento; 
-2. Clone o seu novo repositório para fazer as modificações necessárias ao seu projeto em sua máquina local;
-3. Execute o comando `npm install` no diretório raiz do projeto para instalar os módulos e bibliotecas necessários para o projeto
+URL do Pages: https://andreccoelho.github.io/gft_novaiguacu
 
-## Execução
+## Onde editar
 
-O comando de execução local do projeto de ver executado no diretório raiz e depende do sistema operacional utilizado para o desenvolvimento:
+| O quê | Onde |
+|---|---|
+| WhatsApp, endereço, Instagram | `src/data/site.js` (topo do arquivo) |
+| Textos, turmas, horários, professores, galeria | `src/data/site.js` |
+| Cores e fontes | `src/styles/GlobalStyle.js` |
+| Cada seção | `src/components/<Secao>/<Secao>.jsx` + `Style.js` |
+| Fotos | `public/imagens/fotos/` |
 
-- Para Windows: `npm run start-windows`
-- Para Linux ou MacOS: `npm run start-linux`
+## Pendências (marcadas com `TODO` no código)
 
-## Versão de Produção
-
-Utilize o comando `npm run build` para construir uma versão pronta para produção. Os arquivos dessa versão estarão disponíveis na pasta *build*.
+- Número do WhatsApp e endereço completo (`src/data/site.js`)
+- Arquivo oficial do logo (cabeçalho)
+- Planos e valores
+- Depoimentos de alunos
+- Demais professores e monitores
+- Mapa incorporado do Google Maps
+- Vídeos curtos em MP4 para a galeria

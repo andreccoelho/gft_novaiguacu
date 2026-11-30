@@ -1,25 +1,23 @@
 {
-  "name": "um-react",
-  "homepage": "https://ibmec-tec.github.io/react-base-github-pages",
+  "name": "gft-novaiguacu",
+  "homepage": "https://andreccoelho.github.io/gft_novaiguacu",
   "version": "1.0.0",
-  "description": "",
+  "description": "Site institucional da GFTeam Nova Iguaçu",
   "main": "index.js",
   "scripts": {
-    "predeploy": "npm run build", 
-    "deploy": "gh-pages -d build",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start-windows": "SET PUBLIC_URL=/&& webpack serve --config ./webpack.config.js --mode development --port 3000",
-    "start-linux": "PUBLIC_URL=/ webpack serve --config ./webpack.config.js --mode development --port 3000",
-    "build": "webpack --mode production"
+    "start": "webpack serve --config ./webpack.config.js --mode development --port 3000",
+    "start-windows": "webpack serve --config ./webpack.config.js --mode development --port 3000",
+    "start-linux": "webpack serve --config ./webpack.config.js --mode development --port 3000",
+    "build": "webpack --mode production",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build"
   },
   "author": "@EduardoMangeli",
   "license": "MIT",
   "dependencies": {
-    "firebase": "^10.6.0",
     "gh-pages": "^6.1.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^6.20.0",
     "styled-components": "^6.1.1"
   },
   "devDependencies": {
