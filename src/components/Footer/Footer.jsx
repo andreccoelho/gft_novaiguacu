@@ -23,6 +23,21 @@ const Row = styled.div`
   nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 `;
 
+// Fundo branco: as letras pretas da logo somem no rodapé escuro.
+const LogoBox = styled.div`
+  display: inline-block;
+  background: var(--white);
+  border-radius: 10px;
+  padding: 8px 10px;
+  img { width: auto; height: 44px; }
+`;
+
+const Identity = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 14px;
+`;
+
 const Legal = styled.div`
   margin-top: 20px;
   padding-top: 16px;
@@ -35,7 +50,10 @@ const Footer = () => (
     <Wrap>
       <Row>
         <div>
-          <BrandName $light>GFTeam<small>Nova Iguaçu</small></BrandName>
+          <Identity>
+            <LogoBox><img src="imagens/logo.png" alt="" width="528" height="337" /></LogoBox>
+            <BrandName $light>GFTeam<small>Nova Iguaçu</small></BrandName>
+          </Identity>
           <p>Força, disciplina, união e transformação. Desde 2014.</p>
         </div>
         <nav aria-label="Rodapé">

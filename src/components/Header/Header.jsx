@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Top, Bar, Brand, BrandName, Nav, MenuButton, MobileNav } from "./Style";
+import { Top, Bar, Brand, BrandLogo, BrandName, Nav, MenuButton, MobileNav } from "./Style";
 import { Wrap, Button } from "../UI/Style";
 import useActiveSection from "../../hooks/useActiveSection";
 import Icon from "../Icon/Icon";
@@ -16,6 +16,7 @@ const Header = () => {
       <Wrap>
         <Bar>
           <Brand href="#inicio" aria-label="GFTeam Nova Iguaçu, voltar ao início" onClick={close}>
+            <BrandLogo src="imagens/logo.png" alt="" width="528" height="337" />
             <BrandName>GFTeam<small>Nova Iguaçu</small></BrandName>
           </Brand>
 

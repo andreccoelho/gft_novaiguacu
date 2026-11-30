@@ -76,6 +76,7 @@ const Copy = styled.div`
     ${display}
     font-size: clamp(34px, 5vw, 60px);
     line-height: 1.05;
+    text-wrap: balance;
   }
 
   p.sub {

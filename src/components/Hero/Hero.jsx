@@ -14,10 +14,11 @@ const Hero = () => (
     <Content>
       <Wrap>
         <Copy>
-          <p className="eyebrow">GFTeam Nova Iguaçu · desde 2014</p>
-          <h1>No tatame, somos todos da mesma família.</h1>
+          <p className="eyebrow">Jiu-Jitsu em Nova Iguaçu · desde 2014</p>
+          <h1>Dos 2 anos e meio à faixa-preta, no seu ritmo.</h1>
           <p className="sub">
-            Jiu-Jitsu, Muay Thai e Cross Fight para crianças, jovens e adultos, com Valéria e Matheus Dantas.
+            Aprenda com Valéria e Matheus Dantas, mãe e filho, faixas-pretas com pódios internacionais.
+            Jiu-Jitsu e Muay Thai com acolhimento para crianças, adultos e alunos com deficiência.
           </p>
           <Ctas>
             <Button href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">

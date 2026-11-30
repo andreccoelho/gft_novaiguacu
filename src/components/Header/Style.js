@@ -27,7 +27,11 @@ const Brand = styled.a`
   &:hover { color: var(--ink); }
 `;
 
-// TODO: quando houver o logo oficial (public/imagens/logo.svg), incluir ao lado do nome.
+const BrandLogo = styled.img`
+  width: auto;
+  height: 42px;
+`;
+
 const BrandName = styled.span`
   font-family: var(--font-display);
   font-weight: 700;
@@ -101,4 +105,4 @@ const MobileNav = styled.nav`
   }
 `;
 
-export { Top, Bar, Brand, BrandName, Nav, MenuButton, MobileNav };
+export { Top, Bar, Brand, BrandLogo, BrandName, Nav, MenuButton, MobileNav };

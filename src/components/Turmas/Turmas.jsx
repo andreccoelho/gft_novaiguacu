@@ -69,14 +69,18 @@ const Turmas = () => {
                 {c.turmas.map((t) => (
                   <Turma key={t.titulo}>
                     <h4>{t.titulo}{t.publico && <span>{t.publico}</span>}</h4>
-                    <ul>
-                      {t.aulas.map(([nome, dias, hora]) => (
-                        <li key={nome + dias + hora}>
-                          <span>{nome}<small>{dias}</small></span>
-                          {hora && <b>{hora}</b>}
-                        </li>
-                      ))}
-                    </ul>
+                    {t.emBreve ? (
+                      <p className="soon">Em breve</p>
+                    ) : (
+                      <ul>
+                        {t.aulas.map(([nome, dias, hora]) => (
+                          <li key={nome + dias + hora}>
+                            <span>{nome}<small>{dias}</small></span>
+                            {hora && <b>{hora}</b>}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </Turma>
                 ))}
               </List>

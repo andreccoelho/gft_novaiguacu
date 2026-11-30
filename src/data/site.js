@@ -120,11 +120,11 @@ export const CATEGORIAS = [
     ],
   },
   {
-    id: "outras", label: "Muay Thai e funcional", titulo: "Muay Thai e Cross Fight", texto: "Muay Thai a partir de 8 anos e treino funcional.",
+    id: "outras", label: "Muay Thai e Cross Fight", titulo: "Muay Thai e Cross Fight", texto: "Muay Thai a partir de 8 anos. Cross Fight em breve.",
     img: "muay-thai", alt: "Duas alunas de Muay Thai com luvas, em posição de guarda, sorrindo na academia", pos: "50% 55%",
     turmas: [
       { titulo: "Muay Thai", publico: "A partir de 8 anos", aulas: [["Noite", "Ter", "19h"], ["Noite", "Sex", "20h"], ["Manhã", "Qua e sex", "8h"]] },
-      { titulo: "Cross Fight", publico: "Funcional", aulas: [["Manhã", "Seg e qua", "9h10"]] },
+      { titulo: "Cross Fight", publico: "Funcional", emBreve: true, aulas: [] },
     ],
   },
 ];

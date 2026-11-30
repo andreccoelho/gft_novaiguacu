@@ -73,6 +73,18 @@ const Turma = styled.div`
 
   h4 { font-size: 15px; line-height: 1.35; }
   h4 span { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+  .soon {
+    display: inline-block;
+    margin: 10px 0 0;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--yellow);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
   ul { list-style: none; padding: 0; margin: 8px 0 0; }
   li {
     display: flex;
