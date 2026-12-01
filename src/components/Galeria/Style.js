@@ -8,18 +8,14 @@ const Head = styled.div`
   gap: 16px;
 `;
 
+// Blocos iguais em 4:3: blocos largos e baixos cortavam as pernas nas fotos de grupo.
 const Grid = styled.div`
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: 210px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-top: 28px;
 
-  .w2 { grid-column: span 2; }
-
   &:focus-visible { outline: 3px solid var(--green-l); outline-offset: 3px; }
-
-  @media (max-width: 860px) { grid-auto-rows: 150px; }
 
   /* Celular: carrossel com a próxima foto aparecendo na borda. */
   @media (max-width: 600px) {
@@ -35,6 +31,7 @@ const Grid = styled.div`
 
 const Item = styled.figure`
   margin: 0;
+  aspect-ratio: 4 / 3;
   border-radius: 10px;
   overflow: hidden;
   background: #E9ECE9;
@@ -48,7 +45,6 @@ const Item = styled.figure`
 
   @media (max-width: 600px) {
     flex: 0 0 82%;
-    aspect-ratio: 4 / 3;
     scroll-snap-align: start;
   }
 `;

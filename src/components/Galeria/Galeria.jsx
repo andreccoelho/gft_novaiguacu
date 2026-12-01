@@ -20,7 +20,7 @@ const Galeria = () => (
 
       <Grid className="reveal" tabIndex={0} role="group" aria-label="Fotos da academia">
         {GALERIA.map((g) => (
-          <Item key={g.img} className={g.span}>
+          <Item key={g.img}>
             <img
               src={foto(g.img)}
               alt={g.alt}

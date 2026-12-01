@@ -113,7 +113,7 @@ export const DIAS = [
 export const CATEGORIAS = [
   {
     id: "kids", label: "Kids", titulo: "Jiu-Jitsu Baby e Infantil", texto: "A partir de 2 anos e meio.",
-    img: "turma-baby-infantil", alt: "Turma infantil de Jiu-Jitsu sentada no tatame, crianças sorrindo de kimono branco, rosa e azul", pos: "50% 65%",
+    img: "turma-baby-infantil", alt: "Turma infantil de Jiu-Jitsu sentada no tatame, crianças sorrindo de kimono branco, rosa e azul", pos: "50% 65%", inteira: true,
     horarios: [
       { hora: "18h", turma: "Jiu-Jitsu Baby · Turma 1", detalhe: "A partir de 2 anos e meio", dias: ["ter", "qui"] },
       { hora: "18h", turma: "Jiu-Jitsu Baby · Turma 2", detalhe: "A partir de 2 anos e meio", dias: ["qua", "sex"] },
@@ -131,7 +131,7 @@ export const CATEGORIAS = [
   },
   {
     id: "adulto", label: "Adulto", titulo: "Jiu-Jitsu Adulto", texto: "Kimono e NoGi, de manhã, à tarde e à noite.",
-    img: "turma-adulto", alt: "Turma adulta de Jiu-Jitsu reunida de kimono diante do brasão da GFTeam", pos: "50% 60%",
+    img: "turma-adulto", alt: "Turma adulta de Jiu-Jitsu reunida de kimono diante do brasão da GFTeam", pos: "50% 60%", inteira: true,
     horarios: [
       { hora: "7h", turma: "Jiu-Jitsu Adulto", detalhe: "Manhã", dias: ["seg", "qua", "sex"] },
       { hora: "16h", turma: "Jiu-Jitsu Adulto", detalhe: "Tarde", dias: ["seg", "qua", "sex"] },
@@ -141,14 +141,14 @@ export const CATEGORIAS = [
   },
   {
     id: "feminina", label: "Feminina", titulo: "Turma Feminina", texto: "Jiu-Jitsu só para mulheres.",
-    img: "turma-feminina", alt: "Turma feminina de Jiu-Jitsu com a professora Valéria e alunas de várias faixas", pos: "50% 62%",
+    img: "turma-feminina", alt: "Turma feminina de Jiu-Jitsu com a professora Valéria e alunas de várias faixas", pos: "50% 50%",
     horarios: [
       { hora: "20h", turma: "Turma Feminina", detalhe: "Noite", dias: ["ter", "qui"] },
     ],
   },
   {
     id: "outras", label: "Muay Thai e Cross Fight", titulo: "Muay Thai e Cross Fight", texto: "Muay Thai a partir de 8 anos. Cross Fight em breve.",
-    img: "muay-thai", alt: "Duas alunas de Muay Thai com luvas, em posição de guarda, sorrindo na academia", pos: "50% 55%",
+    img: "muay-thai", alt: "Duas alunas de Muay Thai com luvas, em posição de guarda, sorrindo na academia", pos: "50% 27%",
     horarios: [
       { hora: "8h", turma: "Muay Thai", detalhe: "A partir de 8 anos", dias: ["qua", "sex"] },
       { hora: "19h", turma: "Muay Thai", detalhe: "A partir de 8 anos", dias: ["ter"] },
@@ -160,10 +160,10 @@ export const CATEGORIAS = [
 
 // 6 fotos: preenchem uma grade 4x2 no computador e viram carrossel no celular.
 export const GALERIA = [
-  { img: "turma-nogi", alt: "Turma NoGi de rash guard preto reunida no tatame da academia", span: "w2" },
+  { img: "turma-nogi", alt: "Turma NoGi de rash guard preto reunida no tatame da academia" },
   { img: "aluno-kids", alt: "Aluno pequeno de kimono sorrindo sentado no tatame", pos: "50% 55%" },
-  { img: "campeonato-medalhas", alt: "Aluno adulto de kimono azul e aluno criança com medalhas em um campeonato ao ar livre", pos: "50% 55%" },
+  { img: "campeonato-medalhas", alt: "Aluno adulto de kimono azul e aluno criança com medalhas em um campeonato ao ar livre", pos: "50% 25%" },
   { img: "matheus-ensinando", alt: "Professor Matheus Dantas ensinando Jiu-Jitsu a um aluno pequeno, sentado no tatame", pos: "50% 40%" },
   { img: "turma-infantil-valeria", alt: "Professora Valéria com turma infantil e juvenil após o treino", pos: "50% 62%" },
-  { img: "faixas-pretas", alt: "Faixas-pretas e graduados da academia reunidos no tatame", pos: "50% 42%", span: "w2" },
+  { img: "faixas-pretas", alt: "Faixas-pretas e graduados da academia reunidos no tatame", pos: "50% 64%" },
 ];

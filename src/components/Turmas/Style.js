@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 
 const Tabs = styled.div`
   display: flex;
@@ -36,6 +36,22 @@ const Panel = styled.div`
   @media (max-width: 860px) { grid-template-columns: 1fr; }
 `;
 
+// Fotos de grupo largas aparecem inteiras no computador, onde o quadro é quase
+// quadrado; uma cópia desfocada preenche as sobras.
+const fotoInteira = css`
+  @media (min-width: 861px) {
+    overflow: hidden;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -32px;
+      background: var(--fundo) center / cover;
+      filter: blur(18px);
+    }
+    img { object-fit: contain; object-position: 50% 50% !important; }
+  }
+`;
+
 const Photo = styled.div`
   position: relative;
   min-height: 400px;
@@ -47,6 +63,7 @@ const Photo = styled.div`
     object-fit: cover;
   }
   @media (max-width: 860px) { min-height: 0; aspect-ratio: 16 / 10; }
+  ${({ $inteira }) => $inteira && fotoInteira}
 `;
 
 const Info = styled.div`

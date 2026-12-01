@@ -60,7 +60,7 @@ const Turmas = () => {
             aria-labelledby={`aba-${c.id}`}
             hidden={i !== selected}
           >
-            <Photo>
+            <Photo $inteira={c.inteira} style={c.inteira ? { "--fundo": `url("${foto(c.img)}")` } : undefined}>
               <img src={foto(c.img)} alt={c.alt} loading="lazy" style={{ objectPosition: c.pos }} />
             </Photo>
             <Info>
