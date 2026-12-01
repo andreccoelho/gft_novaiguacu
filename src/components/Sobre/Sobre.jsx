@@ -1,4 +1,4 @@
-import { Grid, Figure, Badge, Text, More, Highlights, Highlight, IconBox, Numbers } from "./Style";
+import { Grid, Figure, Text, More, Highlights, Highlight, IconBox, Numbers } from "./Style";
 import { Section, Wrap, Eyebrow } from "../UI/Style";
 import Icon from "../Icon/Icon";
 import { HISTORIA, DIFERENCIAIS, NUMEROS, foto } from "../../data/site";
@@ -13,7 +13,6 @@ const Sobre = () => (
             alt="Valéria e Matheus Dantas, mãe e filho, em evento da GFTeam diante do painel com o logo da equipe"
             loading="lazy"
           />
-          <Badge><strong>Desde 2008</strong><span>No Jardim Alvorada desde 2012</span></Badge>
         </Figure>
 
         <Text>
