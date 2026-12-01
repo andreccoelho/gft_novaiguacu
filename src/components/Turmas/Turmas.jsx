@@ -1,9 +1,10 @@
 import { useRef, useState } from "react";
 import { Tabs, Tab, Panel, Photo, Info, Cta } from "./Style";
 import Quadro from "./Quadro";
-import { Section, Wrap, Eyebrow, H2, H3, Lead, Button } from "../UI/Style";
+import { Section, Wrap, Eyebrow, H2, H3, Lead, SectionHead, Button } from "../UI/Style";
 import Icon from "../Icon/Icon";
-import { CATEGORIAS, WHATSAPP_URL, foto } from "../../data/site";
+import Foto, { fotoUrl } from "../Foto/Foto";
+import { CATEGORIAS, whatsappUrl } from "../../data/site";
 
 const Turmas = () => {
   const [selected, setSelected] = useState(0);
@@ -27,11 +28,13 @@ const Turmas = () => {
   return (
     <Section id="turmas" $alt>
       <Wrap>
-        <div className="reveal">
-          <Eyebrow>Turmas e horários</Eyebrow>
-          <H2>Uma turma para cada idade</H2>
-          <Lead>Escolha a sua turma e veja os dias e horários.</Lead>
-        </div>
+        <SectionHead className="reveal">
+          <div>
+            <Eyebrow>Turmas e horários</Eyebrow>
+            <H2>Uma turma para cada idade</H2>
+            <Lead>Escolha a turma e veja os dias e horários.</Lead>
+          </div>
+        </SectionHead>
 
         <Tabs role="tablist" aria-label="Categorias de turmas" onKeyDown={onKeyDown}>
           {CATEGORIAS.map((c, i) => (
@@ -60,15 +63,20 @@ const Turmas = () => {
             aria-labelledby={`aba-${c.id}`}
             hidden={i !== selected}
           >
-            <Photo $inteira={c.inteira} style={c.inteira ? { "--fundo": `url("${foto(c.img)}")` } : undefined}>
-              <img src={foto(c.img)} alt={c.alt} loading="lazy" style={{ objectPosition: c.pos }} />
+            <Photo $inteira={c.inteira} style={c.inteira ? { "--fundo": `url("${fotoUrl(c.img, 480)}")` } : undefined}>
+              <Foto
+                nome={c.img}
+                alt={c.alt}
+                sizes="(max-width: 860px) 100vw, 500px"
+                style={{ objectPosition: c.pos }}
+              />
             </Photo>
             <Info>
               <H3>{c.titulo}</H3>
               <p className="desc">{c.texto}</p>
               <Quadro horarios={c.horarios} />
               <Cta>
-                <Button $small href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                <Button $small href={whatsappUrl(c.mensagem)} target="_blank" rel="noopener noreferrer">
                   <Icon name="whatsapp" size={18} />
                   Agendar aula experimental
                 </Button>

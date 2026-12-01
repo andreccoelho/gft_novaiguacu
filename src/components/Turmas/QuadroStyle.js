@@ -4,24 +4,24 @@ const Board = styled.ul`
   list-style: none;
   margin: 0;
   padding: 0;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-2);
 `;
 
 // Colunas de largura fixa: hora e dias ficam alinhados em todas as linhas.
 const Row = styled.li`
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) 212px;
+  grid-template-columns: 52px minmax(0, 1fr) 220px;
   grid-template-areas: "hora nome semana";
   align-items: center;
-  gap: 8px 12px;
-  padding: 12px 14px;
-  & + & { border-top: 1px solid var(--line); }
+  gap: var(--s-2) var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  & + & { border-top: 1px solid var(--border); }
 
   /* Quando falta largura, os dias descem para a linha de baixo. */
   @media (max-width: 1100px) {
-    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-columns: 52px minmax(0, 1fr);
     grid-template-areas: "hora nome" ". semana";
   }
 `;
@@ -29,46 +29,48 @@ const Row = styled.li`
 const Hora = styled.span`
   grid-area: hora;
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 1.625rem;
   font-weight: 700;
   line-height: 1;
-  color: ${({ $vazia }) => ($vazia ? "var(--muted)" : "var(--green)")};
+  color: ${({ $vazia }) => ($vazia ? "var(--text-subtle)" : "var(--yellow)")};
 `;
 
 const Nome = styled.span`
   grid-area: nome;
   line-height: 1.35;
-  b { display: block; font-size: 14px; font-weight: 600; }
-  span { display: block; font-size: 13px; color: var(--muted); }
+  b { display: block; font-size: var(--fs-sm); font-weight: 600; }
+  span { display: block; font-size: var(--fs-xs); color: var(--text-muted); }
 `;
 
 const Semana = styled.span`
   grid-area: semana;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 3px;
-  max-width: 212px;
+  gap: var(--s-1);
+  max-width: 220px;
 `;
 
+// Dia ativo em azul cheio; inativo só com contorno (contraste AA nos dois).
 const Dia = styled.span`
-  padding: 6px 0;
+  padding: 7px 0;
   border-radius: 6px;
   text-align: center;
-  font-size: 11px;
+  font-size: .75rem;
   line-height: 1;
   font-weight: ${({ $ativo }) => ($ativo ? 700 : 500)};
-  background: ${({ $ativo }) => ($ativo ? "var(--green)" : "var(--paper)")};
-  color: ${({ $ativo }) => ($ativo ? "var(--white)" : "#8A948F")};
+  background: ${({ $ativo }) => ($ativo ? "var(--blue-strong)" : "transparent")};
+  color: ${({ $ativo }) => ($ativo ? "#FFFFFF" : "var(--text-subtle)")};
+  box-shadow: ${({ $ativo }) => ($ativo ? "none" : "inset 0 0 0 1px var(--border)")};
 `;
 
 const Selo = styled.span`
   grid-area: semana;
   justify-self: start;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--yellow);
-  color: var(--ink);
-  font-size: 12px;
+  padding: 5px var(--s-3);
+  border-radius: var(--radius-pill);
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: .75rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: .08em;

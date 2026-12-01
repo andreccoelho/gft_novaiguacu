@@ -1,32 +1,26 @@
 import styled from "styled-components";
-
-const Head = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-`;
+import { card } from "../UI/Style";
 
 const Score = styled.p`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 10px;
-  margin: 10px 0 0;
-  font-size: 15px;
-  color: var(--muted);
+  gap: var(--s-1) var(--s-3);
+  margin-top: var(--s-4);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
   strong {
     font-family: var(--font-display);
-    font-size: 24px;
+    font-size: 2rem;
+    font-weight: 700;
     line-height: 1;
-    color: var(--ink);
+    color: var(--text);
   }
 `;
 
 const Stars = styled.span`
-  color: #F5A800;
-  font-size: 17px;
+  color: var(--yellow);
+  font-size: 1.0625rem;
   letter-spacing: 2px;
   line-height: 1;
 `;
@@ -34,10 +28,8 @@ const Stars = styled.span`
 const List = styled.div`
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 28px;
-
-  &:focus-visible { outline: 3px solid var(--green-l); outline-offset: 3px; }
+  gap: var(--s-4);
+  border-radius: var(--radius);
 
   @media (max-width: 1024px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
@@ -46,33 +38,38 @@ const List = styled.div`
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    gap: 10px;
-    margin: 20px -20px 0;
-    padding: 0 20px 8px;
-    scroll-padding: 0 20px;
+    gap: var(--s-3);
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) var(--s-2);
+    scroll-padding: 0 var(--gutter);
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
   }
 `;
 
 const Review = styled.figure`
+  ${card}
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--s-3);
   margin: 0;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 20px;
+  padding: var(--s-5);
 
-  blockquote { margin: 0; font-size: 15px; line-height: 1.6; }
-  figcaption { margin-top: auto; line-height: 1.4; }
-  b { display: block; font-size: 14px; font-weight: 600; }
-  figcaption span { font-size: 13px; color: var(--muted); }
+  blockquote { margin: 0; font-size: var(--fs-sm); line-height: 1.6; color: var(--text); }
+  figcaption {
+    margin-top: auto;
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--border);
+    line-height: 1.4;
+  }
+  b { display: block; font-size: var(--fs-sm); font-weight: 600; }
+  figcaption span { font-size: var(--fs-xs); color: var(--text-subtle); }
 
   @media (max-width: 600px) {
     flex: 0 0 85%;
     scroll-snap-align: start;
-    padding: 16px;
+    padding: var(--s-4);
   }
 `;
 
-export { Head, Score, Stars, List, Review };
+export { Score, Stars, List, Review };

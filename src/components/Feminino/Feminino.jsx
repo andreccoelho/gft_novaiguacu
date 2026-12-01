@@ -1,30 +1,30 @@
-import { Grid, Photo, Text, Label, Title, Quote, Cards, Card, Foot } from "./Style";
-import { Section, Wrap, Lead } from "../UI/Style";
+import { Grid, Photo, Title, Quote, Cards, Card, Foot } from "./Style";
+import { Section, Wrap, Eyebrow, Lead, IconBox, Button } from "../UI/Style";
 import Icon from "../Icon/Icon";
-import { FEMININO, WHATSAPP_FEMININO_URL, foto } from "../../data/site";
+import Foto from "../Foto/Foto";
+import { FEMININO, WHATSAPP_FEMININO_URL } from "../../data/site";
 
 const Feminino = () => (
-  <Section id="feminino" $dark>
+  <Section id="feminino">
     <Wrap>
       <Grid className="reveal">
-        <Text>
-          <Label>Jiu-Jitsu feminino</Label>
+        <div>
+          <Eyebrow $cor="pink">Jiu-Jitsu feminino</Eyebrow>
           <Title>Toda mulher merece <em>se sentir capaz</em></Title>
-          <Lead $dark>
-            O Jiu-Jitsu vai além do esporte. Para muitas mulheres, é uma forma de aprender a se defender,
-            conhecer a própria força e ocupar um espaço com segurança.
+          <Lead>
+            Aqui você aprende a se defender, descobre a própria força e treina
+            num ambiente seguro, entre mulheres.
           </Lead>
           <Quote>
-            Na GFTeam Nova Iguaçu, essa frente é liderada por uma mulher: a professora Valéria Dantas,
-            faixa-preta 3º grau.
+            A turma é liderada por uma mulher: a professora Valéria Dantas, faixa-preta 3º grau.
           </Quote>
-        </Text>
+        </div>
 
         <Photo>
-          <img
-            src={foto("turma-feminina")}
+          <Foto
+            nome="turma-feminina"
             alt="A professora Valéria Dantas e cinco alunas de várias faixas no tatame da GFTeam Nova Iguaçu"
-            loading="lazy"
+            sizes="(max-width: 860px) 100vw, 580px"
           />
         </Photo>
       </Grid>
@@ -32,7 +32,7 @@ const Feminino = () => (
       <Cards className="reveal">
         {FEMININO.map((f) => (
           <Card key={f.titulo}>
-            <span className="ic"><Icon name={f.icone} size={20} /></span>
+            <IconBox $cor="pink"><Icon name={f.icone} size={22} /></IconBox>
             <div>
               <h3>{f.titulo}</h3>
               <p>{f.texto}</p>
@@ -42,11 +42,11 @@ const Feminino = () => (
       </Cards>
 
       <Foot className="reveal">
-        <p>Defesa pessoal também é prevenção: perceber riscos, manter distância e buscar ajuda.</p>
-        <a href={WHATSAPP_FEMININO_URL} target="_blank" rel="noopener noreferrer">
+        <p>Defesa pessoal também é prevenção: perceber riscos, manter distância e pedir ajuda.</p>
+        <Button $variant="pink" href={WHATSAPP_FEMININO_URL} target="_blank" rel="noopener noreferrer">
           <Icon name="whatsapp" size={20} />
-          Quero começar
-        </a>
+          Agendar aula experimental
+        </Button>
       </Foot>
     </Wrap>
   </Section>

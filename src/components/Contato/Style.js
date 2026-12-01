@@ -1,59 +1,74 @@
 import styled from "styled-components";
+import { card } from "../UI/Style";
 
 const Grid = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 48px;
+  gap: clamp(var(--s-6), 5vw, var(--s-8));
   align-items: center;
-  @media (max-width: 860px) { grid-template-columns: 1fr; gap: 28px; }
+  padding: clamp(var(--s-5), 5vw, var(--s-8));
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(255, 209, 0, .10), transparent 55%),
+    radial-gradient(120% 140% at 100% 100%, rgba(122, 165, 255, .10), transparent 55%),
+    var(--surface);
+  border: 1px solid var(--border);
+  @media (max-width: 860px) { grid-template-columns: 1fr; }
 `;
 
-const Intro = styled.div`
-  > a { margin-top: 24px; }
-  @media (max-width: 600px) { > a { width: 100%; } }
+const Intro = styled.div``;
+
+const Ctas = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+  @media (max-width: 480px) { a { width: 100%; } }
 `;
 
 const MapBox = styled.iframe`
   display: block;
   width: 100%;
-  height: 300px;
-  margin-top: 32px;
+  height: 320px;
+  margin-top: var(--s-5);
   border: 0;
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
 `;
 
 const Cards = styled.div`
   display: grid;
-  gap: 10px;
+  gap: var(--s-3);
 `;
 
 const ContactCard = styled.a`
+  ${card}
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: var(--s-4);
   align-items: center;
-  background: rgba(255, 255, 255, .04);
-  border: 1px solid rgba(255, 255, 255, .1);
-  border-radius: var(--radius);
-  padding: 12px 16px;
-  color: var(--white);
+  min-height: 72px;
+  padding: var(--s-3) var(--s-4);
+  background: var(--bg-2);
+  color: var(--text);
   text-decoration: none;
   line-height: 1.45;
-  transition: border-color .2s;
-  &:hover { color: var(--white); }
-  &[href]:hover { border-color: rgba(255, 255, 255, .35); }
+  transition: border-color var(--dur), background var(--dur);
+  &:hover { color: var(--text); }
+  &[href]:hover { border-color: var(--border-strong); background: var(--surface-2); }
+  &[href]:hover .go { transform: translateX(3px); color: var(--yellow); }
 
   .ic {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
     display: grid;
     place-items: center;
-    background: rgba(127, 209, 163, .12);
-    color: var(--green-l);
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: var(--blue-soft);
+    color: var(--blue);
   }
-  b { display: block; font-size: 15px; font-weight: 600; }
-  small { display: block; color: var(--muted-d); font-size: 14px; }
+  .go { color: var(--text-subtle); transition: transform var(--dur), color var(--dur); }
+  b { display: block; font-size: var(--fs-sm); font-weight: 600; }
+  small { display: block; color: var(--text-muted); font-size: var(--fs-sm); }
 `;
 
-export { Grid, Intro, MapBox, Cards, ContactCard };
+export { Grid, Intro, Ctas, MapBox, Cards, ContactCard };

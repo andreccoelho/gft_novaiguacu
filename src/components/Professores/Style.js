@@ -1,20 +1,17 @@
 import styled from "styled-components";
-import { display } from "../UI/Style";
+import { display, card } from "../UI/Style";
 
 // align-items: start para que abrir um "Ver mais" não estique o outro cartão.
 const Cards = styled.div`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 28px;
+  gap: var(--s-5);
   align-items: start;
   @media (max-width: 1024px) { grid-template-columns: 1fr; }
 `;
 
 const Card = styled.article`
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  ${card}
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -23,8 +20,8 @@ const Card = styled.article`
 
 const Photo = styled.div`
   position: relative;
-  min-height: 300px;
-  background: #E9ECE9;
+  min-height: 320px;
+  background: var(--surface-2);
   img {
     position: absolute;
     inset: 0;
@@ -42,96 +39,78 @@ const Photo = styled.div`
 `;
 
 const Body = styled.div`
-  padding: 22px 22px 14px;
+  padding: var(--s-5) var(--s-5) var(--s-3);
 
   .role {
     display: block;
-    font-size: 12px;
+    font-size: var(--fs-xs);
     font-weight: 600;
-    letter-spacing: .1em;
+    letter-spacing: .12em;
     text-transform: uppercase;
-    color: var(--green);
+    color: var(--yellow);
     line-height: 1.5;
   }
-  h3 { ${display} font-size: 24px; margin-top: 2px; }
+  h3 { ${display} font-size: 2rem; margin-top: var(--s-1); }
 
   ul {
     list-style: none;
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 4px;
+    gap: var(--s-1);
   }
   li {
-    font-size: 14px;
-    line-height: 1.5;
-    padding-left: 14px;
     position: relative;
+    padding-left: var(--s-4);
+    font-size: var(--fs-sm);
+    line-height: 1.5;
     &::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 8px;
-      width: 5px;
-      height: 5px;
+      top: .6em;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--green);
+      background: var(--yellow);
     }
   }
 
-  @media (max-width: 600px) {
-    padding: 16px 16px 6px;
-    h3 { font-size: 22px; }
+  details p { margin: var(--s-3) 0; font-size: var(--fs-sm); color: var(--text-muted); }
+  details ul { margin-top: var(--s-1); }
+  blockquote {
+    margin: 0 0 var(--s-3);
+    padding-left: var(--s-3);
+    border-left: 2px solid var(--yellow);
+    font-size: var(--fs-sm);
+    font-style: italic;
+    color: var(--text-muted);
   }
+
+  @media (max-width: 600px) { padding: var(--s-4) var(--s-4) var(--s-2); }
 `;
 
 const Belts = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 10px 0 12px;
+  gap: var(--s-2);
+  margin: var(--s-3) 0 var(--s-4);
   span {
-    font-size: 12px;
-    font-weight: 500;
+    padding: 4px var(--s-3);
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-xs);
+    font-weight: 600;
     line-height: 1.5;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: var(--ink);
-    color: var(--white);
+    background: #0A0D0B;
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
   }
   span + span {
-    background: var(--white);
-    color: var(--ink);
-    border: 1px solid var(--line);
+    background: transparent;
+    font-weight: 500;
+    color: var(--text-muted);
+    box-shadow: inset 0 0 0 1px var(--border);
   }
 `;
 
-const More = styled.details`
-  summary {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 14px;
-    color: var(--green);
-    list-style: none;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; font-size: 18px; }
-  &[open] summary::after { content: "−"; }
-  summary:focus-visible { outline: 3px solid var(--green-l); outline-offset: 3px; }
-
-  p { font-size: 14px; color: var(--muted); margin: 12px 0; }
-  blockquote {
-    margin: 0 0 10px;
-    padding-left: 12px;
-    border-left: 2px solid var(--green);
-    font-size: 14px;
-    color: var(--muted);
-    font-style: italic;
-  }
-`;
-
-export { Cards, Card, Photo, Body, Belts, More };
+export { Cards, Card, Photo, Body, Belts };

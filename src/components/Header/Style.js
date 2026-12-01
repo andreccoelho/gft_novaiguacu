@@ -4,50 +4,55 @@ const Top = styled.header`
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, .94);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
+  background: rgba(17, 23, 20, .86);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--border);
 `;
 
 const Bar = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--s-4);
   height: var(--header-h);
 `;
 
 const Brand = styled.a`
   display: flex;
   align-items: center;
-  gap: 12px;
-  color: var(--ink);
+  gap: var(--s-3);
+  min-height: 44px;
+  color: var(--text);
   text-decoration: none;
-  &:hover { color: var(--ink); }
+  &:hover { color: var(--text); }
 `;
 
+// Chip claro: as letras pretas do logo somem no fundo escuro.
 const BrandLogo = styled.img`
   width: auto;
-  height: 42px;
+  height: 40px;
+  padding: 4px 6px;
+  background: #FFFFFF;
+  border-radius: var(--radius-sm);
 `;
 
 const BrandName = styled.span`
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 18px;
-  letter-spacing: -.01em;
-  line-height: 1.1;
-  color: ${({ $light }) => ($light ? "var(--white)" : "inherit")};
+  font-size: 1.375rem;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--text);
   small {
     display: block;
+    margin-top: 3px;
     font-family: var(--font);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: ${({ $light }) => ($light ? "var(--muted-d)" : "var(--muted)")};
-    margin-top: 2px;
+    font-size: .6875rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    color: var(--text-muted);
   }
 `;
 
@@ -56,52 +61,69 @@ const Nav = styled.nav`
   gap: 2px;
   align-items: center;
   > a:not([data-cta]) {
-    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--s-3);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
     text-decoration: none;
-    font-size: 14px;
+    font-size: var(--fs-sm);
     font-weight: 500;
-    padding: 10px 12px;
-    border-radius: 8px;
-    transition: color .2s;
-    &:hover { color: var(--ink); }
-    &[aria-current] { color: var(--green); background: var(--green-t); }
+    transition: color var(--dur), background var(--dur);
+    &:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
+    &[aria-current] { color: var(--yellow); }
   }
-  > a[data-cta] { margin-left: 8px; }
+  > a[data-cta] { margin-left: var(--s-3); }
   @media (max-width: 1100px) { display: none; }
 `;
 
 const MenuButton = styled.button`
   display: none;
-  background: none;
-  border: 0;
-  color: var(--ink);
-  width: 48px;
-  height: 48px;
-  border-radius: 8px;
-  cursor: pointer;
   align-items: center;
   justify-content: center;
-  &:hover { background: var(--paper); }
+  width: 48px;
+  height: 48px;
+  margin-right: -8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  &:hover { background: rgba(255, 255, 255, .06); }
   @media (max-width: 1100px) { display: inline-flex; }
 `;
 
 const MobileNav = styled.nav`
   display: none;
   @media (max-width: 1100px) {
-    display: grid;
-    padding: 4px 24px 16px;
-    background: var(--white);
-    border-top: 1px solid var(--line);
-    a {
-      color: var(--ink);
+    display: block;
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    padding: var(--s-2) 0 var(--s-5);
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+    animation: menuIn .2s var(--ease) both;
+    > div { display: grid; }
+    a:not([href^="http"]) {
+      display: flex;
+      align-items: center;
+      min-height: 52px;
+      color: var(--text);
       text-decoration: none;
-      font-size: 16px;
-      font-weight: 500;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-      &:last-child { border-bottom: 0; }
-      &[aria-current] { color: var(--green); font-weight: 600; }
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .01em;
+      border-bottom: 1px solid var(--border);
+      &[aria-current] { color: var(--yellow); }
     }
+    a[href^="http"] { margin-top: var(--s-5); }
+  }
+  @keyframes menuIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
   }
 `;
 

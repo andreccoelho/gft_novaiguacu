@@ -1,52 +1,60 @@
 import styled, { css } from "styled-components";
 
+// Celular: as abas rolam na horizontal em vez de quebrar em duas linhas.
 const Tabs = styled.div`
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 28px 0 20px;
+  gap: var(--s-2);
+  margin-bottom: var(--s-5);
+  overflow-x: auto;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+  @media (max-width: 600px) {
+    margin-left: calc(-1 * var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+    padding: 0 var(--gutter);
+  }
 `;
 
 const Tab = styled.button`
+  flex: none;
   min-height: 44px;
-  padding: 0 18px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--white);
-  color: var(--ink);
-  font: 600 14px/1 var(--font);
+  padding: 0 var(--s-5);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  font: 600 var(--fs-sm)/1 var(--font);
+  white-space: nowrap;
   cursor: pointer;
-  transition: background .2s, border-color .2s, color .2s;
-  &:hover { border-color: var(--green); }
+  transition: background var(--dur), border-color var(--dur), color var(--dur);
+  &:hover { color: var(--text); border-color: var(--text-muted); }
   &[aria-selected="true"] {
-    background: var(--green);
-    border-color: var(--green);
-    color: var(--white);
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: var(--on-yellow);
   }
 `;
 
 const Panel = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   &[hidden] { display: none; }
   @media (max-width: 860px) { grid-template-columns: 1fr; }
 `;
 
-// Fotos de grupo largas aparecem inteiras no computador, onde o quadro é quase
-// quadrado; uma cópia desfocada preenche as sobras.
+// Fotos de grupo largas aparecem inteiras no computador; uma cópia desfocada preenche as sobras.
 const fotoInteira = css`
   @media (min-width: 861px) {
-    overflow: hidden;
     &::before {
       content: "";
       position: absolute;
       inset: -32px;
       background: var(--fundo) center / cover;
-      filter: blur(18px);
+      filter: blur(28px) brightness(.45) saturate(.8);
     }
     img { object-fit: contain; object-position: 50% 50% !important; }
   }
@@ -54,7 +62,9 @@ const fotoInteira = css`
 
 const Photo = styled.div`
   position: relative;
-  min-height: 400px;
+  min-height: 420px;
+  overflow: hidden;
+  background: var(--surface-2);
   img {
     position: absolute;
     inset: 0;
@@ -69,15 +79,14 @@ const Photo = styled.div`
 const Info = styled.div`
   display: flex;
   flex-direction: column;
-  padding: 28px;
-  .desc { margin: 4px 0 20px; font-size: 15px; color: var(--muted); }
-  @media (max-width: 600px) { padding: 18px 16px; .desc { margin-bottom: 14px; } }
+  padding: clamp(var(--s-5), 3vw, var(--s-6));
+  .desc { margin: var(--s-2) 0 var(--s-5); font-size: var(--fs-sm); color: var(--text-muted); }
 `;
 
 const Cta = styled.div`
   margin-top: auto;
-  padding-top: 20px;
-  @media (max-width: 600px) { padding-top: 14px; a { width: 100%; } }
+  padding-top: var(--s-5);
+  @media (max-width: 600px) { a { width: 100%; } }
 `;
 
 export { Tabs, Tab, Panel, Photo, Info, Cta };
