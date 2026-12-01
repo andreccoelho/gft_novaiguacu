@@ -29,7 +29,17 @@ const Figure = styled.figure`
     object-position: 50% 55%;
     border-radius: var(--radius);
   }
-  @media (max-width: 860px) { min-height: 0; aspect-ratio: 4 / 3; }
+  /* Empilhado, a própria imagem define a altura. Com ela absoluta, a figura depende
+     só do aspect-ratio dentro do grid, e há navegadores que a reduzem a zero. */
+  @media (max-width: 860px) {
+    min-height: 0;
+    img {
+      position: static;
+      display: block;
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+  }
 `;
 
 const Badge = styled.figcaption`
