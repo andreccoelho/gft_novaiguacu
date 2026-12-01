@@ -18,7 +18,29 @@ npm run build      # gera a pasta build/
 npm run deploy     # publica no GitHub Pages (branch gh-pages)
 ```
 
-URL do Pages: https://andreccoelho.github.io/gft_novaiguacu
+Site: https://www.gfteamnovaiguacu.com.br (hospedado no GitHub Pages, branch `gh-pages`)
+
+## Domínio (registro.br + GitHub Pages)
+
+O arquivo `public/CNAME` diz ao GitHub Pages qual é o domínio e vai para o build a cada
+deploy. Não apague: sem ele, o próximo `npm run deploy` desliga o domínio.
+
+Registros DNS no registro.br (zona do `gfteamnovaiguacu.com.br`, usando o DNS do Registro.br):
+
+| Tipo | Nome | Valor |
+|---|---|---|
+| CNAME | `www` | `andreccoelho.github.io.` |
+| A | *(vazio, domínio raiz)* | `185.199.108.153` |
+| A | *(vazio)* | `185.199.109.153` |
+| A | *(vazio)* | `185.199.110.153` |
+| A | *(vazio)* | `185.199.111.153` |
+| AAAA | *(vazio)* | `2606:50c0:8000::153` |
+| AAAA | *(vazio)* | `2606:50c0:8001::153` |
+| AAAA | *(vazio)* | `2606:50c0:8002::153` |
+| AAAA | *(vazio)* | `2606:50c0:8003::153` |
+
+O domínio raiz (sem `www`) redireciona sozinho para o `www`. No GitHub, em
+Settings → Pages, o "Custom domain" fica `www.gfteamnovaiguacu.com.br` com "Enforce HTTPS" marcado.
 
 ## Onde editar
 
