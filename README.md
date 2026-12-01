@@ -26,16 +26,29 @@ URL do Pages: https://andreccoelho.github.io/gft_novaiguacu
 |---|---|
 | WhatsApp, endereço, Instagram | `src/data/site.js` (topo do arquivo) |
 | Textos, turmas, horários, professores, galeria | `src/data/site.js` |
-| Cores e fontes | `src/styles/GlobalStyle.js` |
+| Cores, fontes, espaçamentos (design tokens) | `src/styles/GlobalStyle.js` |
+| Botões, títulos e cartões compartilhados | `src/components/UI/Style.js` |
 | Cada seção | `src/components/<Secao>/<Secao>.jsx` + `Style.js` |
-| Fotos | `public/imagens/fotos/` |
+| Fotos (originais) | `fotos-originais/` |
+| Imagem de compartilhamento | `public/imagens/compartilhar.jpg` (modelo em `scripts/compartilhar.html`) |
+
+## Fotos
+
+As fotos originais ficam em `fotos-originais/` (fora do build). Para trocar ou adicionar uma,
+coloque o JPG lá e rode:
+
+```bash
+python3 scripts/otimizar-fotos.py   # requer Pillow: pip install pillow
+```
+
+O script gera versões AVIF e WebP em 480, 800 e 1200 px em `public/imagens/fotos/` e atualiza
+`src/data/fotos.json`. No código, use `<Foto nome="nome-do-arquivo" alt="..." />`.
 
 ## Pendências (marcadas com `TODO` no código)
 
-- Número do WhatsApp e endereço completo (`src/data/site.js`)
-- Arquivo oficial do logo (cabeçalho)
+- Endereço completo: libera o mapa e o "Como chegar" exato (`src/data/site.js`, `public/index.html`)
+- Horário de fechamento e se abre aos sábados (`src/data/site.js`, JSON-LD em `public/index.html`)
 - Planos e valores
-- Depoimentos de alunos
 - Demais professores e monitores
-- Mapa incorporado do Google Maps
-- Vídeos curtos em MP4 para a galeria
+- Confirmar títulos da professora Valéria (possível duplicata do Sul-Americano)
+- Vídeos curtos para a galeria
