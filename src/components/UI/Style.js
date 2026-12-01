@@ -44,7 +44,7 @@ const display = css`
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .005em;
-  line-height: .98;
+  line-height: 1.02;
 `;
 
 const H2 = styled.h2`

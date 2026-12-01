@@ -76,10 +76,11 @@ const Copy = styled.div`
     font-family: var(--font-display);
     font-size: var(--fs-h1);
     font-weight: 700;
-    line-height: .92;
+    /* 1.02: abaixo disso o acento do "Í" encosta na linha de cima. */
+    line-height: 1.02;
     letter-spacing: .005em;
     text-transform: uppercase;
-    max-width: 11ch;
+    max-width: 15ch;
   }
 
   .sub {
