@@ -1,14 +1,14 @@
 import styled, { css } from "styled-components";
+import { temaEscuro } from "../../styles/temas";
 
 // Blocos reutilizados por todas as seções. Valores vêm dos tokens em styles/GlobalStyle.js.
 
+// $alt: fundo cinza-claro alternado. $dark: seção inteira no tema escuro.
 const Section = styled.section`
   padding: var(--section-y) 0;
   background: ${({ $alt }) => ($alt ? "var(--bg-2)" : "var(--bg)")};
-  ${({ $alt }) => $alt && css`
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  `}
+  color: var(--text);
+  ${({ $dark }) => $dark && temaEscuro}
 `;
 
 const Wrap = styled.div`
@@ -28,14 +28,14 @@ const Eyebrow = styled.p`
   line-height: 1.4;
   text-transform: uppercase;
   letter-spacing: .14em;
-  color: ${({ $cor }) => ($cor ? `var(--${$cor})` : "var(--yellow)")};
+  color: ${({ $cor }) => ($cor ? `var(--${$cor})` : "var(--accent)")};
   &::before {
     content: "";
     flex: none;
     width: 24px;
-    height: 2px;
+    height: 3px;
     border-radius: 2px;
-    background: currentColor;
+    background: ${({ $cor }) => ($cor ? `var(--${$cor})` : "var(--accent-line)")};
   }
 `;
 
@@ -102,18 +102,18 @@ const Button = styled.a`
       background: transparent;
       color: var(--text);
       box-shadow: inset 0 0 0 1.5px var(--border-strong);
-      &:hover { color: var(--text); background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1.5px var(--text-muted); }
+      &:hover { color: var(--text); background: var(--hover); box-shadow: inset 0 0 0 1.5px var(--text-muted); }
     `;
     if ($variant === "pink") return css`
       background: var(--pink);
-      color: var(--on-yellow);
-      &:hover { color: var(--on-yellow); background: #FF9BC8; }
+      color: var(--ink);
+      &:hover { color: var(--ink); background: #FF9BC8; }
     `;
     return css`
-      background: var(--yellow);
-      color: var(--on-yellow);
-      box-shadow: 0 6px 20px rgba(255, 209, 0, .18);
-      &:hover { color: var(--on-yellow); background: var(--yellow-hover); box-shadow: 0 8px 26px rgba(255, 209, 0, .28); }
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 6px 18px var(--primary-glow);
+      &:hover { color: var(--on-primary); background: var(--primary-hover); box-shadow: 0 8px 24px var(--primary-glow); }
     `;
   }}
 `;
@@ -123,6 +123,7 @@ const card = css`
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
 `;
 
 // Quadradinho de ícone usado nos cartões.
@@ -133,8 +134,8 @@ const IconBox = styled.span`
   width: 44px;
   height: 44px;
   border-radius: var(--radius-sm);
-  background: ${({ $cor }) => ($cor === "pink" ? "var(--pink-soft)" : "var(--blue-soft)")};
-  color: ${({ $cor }) => ($cor === "pink" ? "var(--pink)" : "var(--blue)")};
+  background: ${({ $cor }) => ($cor === "pink" ? "var(--pink-soft)" : "var(--info-soft)")};
+  color: ${({ $cor }) => ($cor === "pink" ? "var(--pink)" : "var(--info)")};
 `;
 
 // "Ver mais" / "Ler história completa" (elemento <details>).
@@ -147,7 +148,7 @@ const Disclosure = styled.details`
     cursor: pointer;
     font-weight: 600;
     font-size: var(--fs-sm);
-    color: var(--blue);
+    color: var(--link);
     list-style: none;
     border-radius: 4px;
   }

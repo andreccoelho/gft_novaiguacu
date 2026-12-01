@@ -26,7 +26,7 @@ const Turmas = () => {
   };
 
   return (
-    <Section id="turmas" $alt>
+    <Section id="turmas">
       <Wrap>
         <SectionHead className="reveal">
           <div>

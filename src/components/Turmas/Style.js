@@ -29,9 +29,9 @@ const Tab = styled.button`
   transition: background var(--dur), border-color var(--dur), color var(--dur);
   &:hover { color: var(--text); border-color: var(--text-muted); }
   &[aria-selected="true"] {
-    background: var(--yellow);
-    border-color: var(--yellow);
-    color: var(--on-yellow);
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
   }
 `;
 
@@ -54,7 +54,8 @@ const fotoInteira = css`
       position: absolute;
       inset: -32px;
       background: var(--fundo) center / cover;
-      filter: blur(28px) brightness(.45) saturate(.8);
+      filter: blur(28px) saturate(.7);
+      opacity: .55;
     }
     img { object-fit: contain; object-position: 50% 50% !important; }
   }

@@ -1,37 +1,34 @@
 import { createGlobalStyle } from "styled-components";
+import { temaClaro, temaEscuro } from "./temas";
 
 // Design tokens do site. Use sempre as variáveis; não escreva cores soltas nos componentes.
+// Base clara como no site da matriz (gfteamofficial.com.br), títulos condensados em caixa alta.
 const GlobalStyle = createGlobalStyle`
   :root {
-    /* Cores: base verde-escura, acentos amarelo e azul (cores do brasão GFT). */
-    --bg: #111714;
-    --bg-2: #151D19;
-    --surface: #1B2520;
-    --surface-2: #233029;
-    --border: rgba(255, 255, 255, .09);
-    --border-strong: rgba(255, 255, 255, .2);
-    --text: #F3F6F4;
-    --text-muted: #B3BEB8;
-    --text-subtle: #8F9B95;
-    --yellow: #FFD100;
-    --yellow-hover: #FFE04D;
-    --on-yellow: #111714;
-    --blue: #7AA5FF;
-    --blue-strong: #3D6FE0;
-    --blue-soft: rgba(122, 165, 255, .14);
+    /* Paleta da marca: cores do brasão GFT, nos tons do site da matriz. */
+    --green: #0A7A3A;
+    --green-hover: #08652F;
+    --yellow: #FFCB05;
+    --blue: #0088CB;
+    --red: #ED1C24;
+    --ink: #111714;
     --pink: #FF7AB6;
     --pink-soft: rgba(255, 122, 182, .14);
     --whatsapp: #25D366;
     --on-whatsapp: #06331A;
 
-    /* Tipografia: 2 famílias. Títulos condensados em caixa alta. */
-    --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    /* Cores semânticas (tema claro); ver styles/temas.js. */
+    ${temaClaro}
+
+    /* Tipografia: 2 famílias. Poppins (a mesma da matriz) no texto e
+       Barlow Condensed nos títulos em caixa alta. */
+    --font: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
     --fs-h1: clamp(3rem, 1.6rem + 5vw, 5.25rem);
     --fs-h2: clamp(2.25rem, 1.55rem + 2.8vw, 3.5rem);
     --fs-h3: clamp(1.375rem, 1.2rem + .6vw, 1.625rem);
     --fs-lead: clamp(1.0625rem, 1rem + .3vw, 1.1875rem);
-    --fs-body: clamp(1rem, .97rem + .12vw, 1.0625rem);
+    --fs-body: 1rem;
     --fs-sm: .9375rem;
     --fs-xs: .8125rem;
     --lh: 1.6;
@@ -57,17 +54,18 @@ const GlobalStyle = createGlobalStyle`
     --radius: 14px;
     --radius-lg: 20px;
     --radius-pill: 999px;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
-    --shadow: 0 8px 24px rgba(0, 0, 0, .28);
-    --shadow-lg: 0 18px 48px rgba(0, 0, 0, .4);
+    --shadow-sm: 0 1px 2px rgba(17, 23, 20, .08);
+    --shadow: 0 8px 24px rgba(17, 23, 20, .12);
+    --shadow-lg: 0 18px 48px rgba(17, 23, 20, .22);
 
     /* Movimento. */
     --ease: cubic-bezier(.2, .7, .2, 1);
     --dur: .2s;
 
-    --header-h: 68px;
-    color-scheme: dark;
+    --header-h: 72px;
   }
+
+  .tema-escuro { ${temaEscuro} }
 
   *, *::before, *::after { box-sizing: border-box; }
 
@@ -95,7 +93,7 @@ const GlobalStyle = createGlobalStyle`
   p { margin: 0; }
   h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 
-  a { color: var(--blue); text-underline-offset: 3px; }
+  a { color: var(--link); text-underline-offset: 3px; }
   a:hover { color: var(--text); }
 
   :focus-visible {
@@ -104,7 +102,7 @@ const GlobalStyle = createGlobalStyle`
     border-radius: 4px;
   }
 
-  ::selection { background: var(--yellow); color: var(--on-yellow); }
+  ::selection { background: var(--yellow); color: var(--ink); }
 
   .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -113,7 +111,7 @@ const GlobalStyle = createGlobalStyle`
   a.sr-only:focus {
     position: fixed; top: var(--s-2); left: var(--s-2); z-index: 100;
     width: auto; height: auto; margin: 0; padding: var(--s-3) var(--s-4); clip: auto;
-    background: var(--yellow); color: var(--on-yellow); border-radius: var(--radius-sm);
+    background: var(--yellow); color: var(--ink); border-radius: var(--radius-sm);
     font-weight: 600;
   }
 

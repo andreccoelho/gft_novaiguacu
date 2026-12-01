@@ -18,7 +18,7 @@ const Item = ({ icone, titulo, texto, href }) => (
 
 // O mapa aparece sozinho quando ENDERECO for preenchido em data/site.js.
 const Contato = () => (
-  <Section id="contato">
+  <Section id="contato" $alt>
     <Wrap>
       <Grid className="reveal">
         <Intro>

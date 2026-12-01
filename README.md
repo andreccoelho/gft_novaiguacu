@@ -27,6 +27,7 @@ URL do Pages: https://andreccoelho.github.io/gft_novaiguacu
 | WhatsApp, endereço, Instagram | `src/data/site.js` (topo do arquivo) |
 | Textos, turmas, horários, professores, galeria | `src/data/site.js` |
 | Cores, fontes, espaçamentos (design tokens) | `src/styles/GlobalStyle.js` |
+| Temas claro, escuro e verde (seções) | `src/styles/temas.js` |
 | Botões, títulos e cartões compartilhados | `src/components/UI/Style.js` |
 | Cada seção | `src/components/<Secao>/<Secao>.jsx` + `Style.js` |
 | Fotos (originais) | `fotos-originais/` |

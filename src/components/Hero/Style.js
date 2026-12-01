@@ -1,51 +1,53 @@
 import styled from "styled-components";
+import { temaVerde } from "../../styles/temas";
 
 const HeroSection = styled.section`
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: min(calc(100svh - var(--header-h)), 760px);
-  overflow: hidden;
+  padding: clamp(var(--s-5), 4vw, var(--s-7)) 0 clamp(var(--s-7), 5vw, var(--s-8));
   background: var(--bg);
-
-  /* Celular e tablet em pé: foto em cima, texto embaixo. */
-  @media (max-width: 700px) {
-    min-height: 0;
-    flex-direction: column;
-    align-items: stretch;
-  }
 `;
 
-// Foto à direita; a borda esquerda se dissolve no fundo.
+// Computador: foto à direita e painel verde à esquerda, sobrepostos.
+// Celular: foto em cima e o painel sobe um pouco por cima dela.
+const Stage = styled.div`
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+
+  @media (max-width: 860px) { display: block; }
+`;
+
 const Photo = styled.div`
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 52%;
+  grid-column: 5 / 13;
+  grid-row: 1;
+  height: clamp(480px, 42vw, 600px);
+  margin: var(--s-6) 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-2);
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 24%;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+    object-position: 50% 26%;
   }
 
-  @media (max-width: 700px) {
-    position: relative;
-    width: 100%;
+  @media (max-width: 860px) {
+    height: auto;
+    margin: 0;
     aspect-ratio: 5 / 4;
-    img {
-      object-position: 50% 30%;
-      -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
-      mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
-    }
+    img { object-position: 50% 30%; }
   }
 `;
 
-const Content = styled.div`
+const Panel = styled.div`
+  ${temaVerde}
   position: relative;
-  width: 100%;
-  padding: var(--s-8) 0;
+  z-index: 1;
+  grid-column: 1 / 7;
+  grid-row: 1;
+  padding: clamp(var(--s-6), 4vw, var(--s-8)) clamp(var(--s-5), 3.5vw, var(--s-7));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
   animation: heroIn .8s var(--ease) both;
 
   @keyframes heroIn {
@@ -53,26 +55,28 @@ const Content = styled.div`
     to { opacity: 1; transform: none; }
   }
 
-  @media (max-width: 700px) { padding: 0 0 var(--s-7); margin-top: calc(-1 * var(--s-4)); }
-`;
-
-// Texto restrito à metade esquerda para não invadir a foto.
-const Column = styled.div`
-  max-width: 47%;
-  @media (max-width: 700px) { max-width: none; }
-`;
-
-const Copy = styled.div`
   .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
     margin-bottom: var(--s-4);
     font-size: var(--fs-xs);
     font-weight: 600;
     letter-spacing: .14em;
     text-transform: uppercase;
-    color: var(--yellow);
+    color: var(--accent);
+    &::before {
+      content: "";
+      flex: none;
+      width: 24px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--accent-line);
+    }
   }
 
   h1 {
+    max-width: 15ch;
     font-family: var(--font-display);
     font-size: var(--fs-h1);
     font-weight: 700;
@@ -80,7 +84,6 @@ const Copy = styled.div`
     line-height: 1.02;
     letter-spacing: .005em;
     text-transform: uppercase;
-    max-width: 15ch;
   }
 
   .sub {
@@ -91,8 +94,14 @@ const Copy = styled.div`
     color: var(--text-muted);
   }
 
-  @media (max-width: 700px) {
+  @media (max-width: 860px) {
+    margin: calc(-1 * var(--s-7)) var(--s-3) 0;
+    padding: var(--s-6) var(--s-5);
     .sub { margin: var(--s-4) 0 var(--s-5); }
+  }
+  @media (max-width: 480px) {
+    margin-left: 0;
+    margin-right: 0;
   }
 `;
 
@@ -103,32 +112,35 @@ const Ctas = styled.div`
   @media (max-width: 480px) { a { width: 100%; } }
 `;
 
+// Números logo abaixo do hero, separados por filetes.
 const Stats = styled.dl`
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--s-4);
-  max-width: 520px;
-  margin: var(--s-7) 0 0;
-  padding-top: var(--s-5);
-  border-top: 1px solid var(--border);
+  margin: clamp(var(--s-6), 4vw, var(--s-7)) 0 0;
 
-  div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-  dt { font-size: var(--fs-xs); line-height: 1.35; color: var(--text-muted); }
+  div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding: 0 var(--s-5);
+    border-left: 1px solid var(--border);
+  }
+  div:first-child { padding-left: 0; border-left: 0; }
+  dt { font-size: var(--fs-sm); line-height: 1.35; color: var(--text-muted); }
   dd {
     margin: 0 0 var(--s-1);
     font-family: var(--font-display);
-    font-size: 1.875rem;
+    font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
     font-weight: 700;
     line-height: 1;
     color: var(--text);
   }
 
-  @media (max-width: 1100px) and (min-width: 701px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (max-width: 480px) {
+  @media (max-width: 700px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-4) var(--s-5);
-    margin-top: var(--s-6);
+    gap: var(--s-5) 0;
+    div:nth-child(3) { padding-left: 0; border-left: 0; }
   }
 `;
 
-export { HeroSection, Photo, Content, Column, Copy, Ctas, Stats };
+export { HeroSection, Stage, Photo, Panel, Ctas, Stats };

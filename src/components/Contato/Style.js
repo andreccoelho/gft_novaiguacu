@@ -1,7 +1,10 @@
 import styled from "styled-components";
 import { card } from "../UI/Style";
+import { temaEscuro } from "../../styles/temas";
 
+// Cartão escuro de fechamento dentro da seção clara.
 const Grid = styled.div`
+  ${temaEscuro}
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(var(--s-6), 5vw, var(--s-8));
@@ -9,8 +12,8 @@ const Grid = styled.div`
   padding: clamp(var(--s-5), 5vw, var(--s-8));
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(255, 209, 0, .10), transparent 55%),
-    radial-gradient(120% 140% at 100% 100%, rgba(122, 165, 255, .10), transparent 55%),
+    radial-gradient(120% 140% at 0% 0%, rgba(255, 203, 5, .12), transparent 55%),
+    radial-gradient(120% 140% at 100% 100%, rgba(0, 136, 203, .14), transparent 55%),
     var(--surface);
   border: 1px solid var(--border);
   @media (max-width: 860px) { grid-template-columns: 1fr; }
@@ -57,7 +60,7 @@ const ContactCard = styled.a`
   transition: border-color var(--dur), background var(--dur);
   &:hover { color: var(--text); }
   &[href]:hover { border-color: var(--border-strong); background: var(--surface-2); }
-  &[href]:hover .go { transform: translateX(3px); color: var(--yellow); }
+  &[href]:hover .go { transform: translateX(3px); color: var(--accent); }
 
   .ic {
     display: grid;
@@ -65,8 +68,8 @@ const ContactCard = styled.a`
     width: 44px;
     height: 44px;
     border-radius: var(--radius-sm);
-    background: var(--blue-soft);
-    color: var(--blue);
+    background: var(--info-soft);
+    color: var(--info);
   }
   .go { color: var(--text-subtle); transition: transform var(--dur), color var(--dur); }
   b { display: block; font-size: var(--fs-sm); font-weight: 600; }

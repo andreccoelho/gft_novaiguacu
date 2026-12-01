@@ -5,7 +5,7 @@ import { AVALIACOES, GOOGLE_URL, GOOGLE_NOTA, GOOGLE_TOTAL } from "../../data/av
 const Estrelas = () => <Stars role="img" aria-label="5 de 5 estrelas">★★★★★</Stars>;
 
 const Avaliacoes = () => (
-  <Section id="avaliacoes" $alt>
+  <Section id="avaliacoes">
     <Wrap>
       <SectionHead className="reveal">
         <div>

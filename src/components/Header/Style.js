@@ -1,13 +1,20 @@
 import styled from "styled-components";
 
+// Faixa fina com as cores do brasão no topo, como assinatura da marca.
 const Top = styled.header`
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(17, 23, 20, .86);
+  background: rgba(255, 255, 255, .92);
   backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid var(--border);
+  &::before {
+    content: "";
+    display: block;
+    height: 4px;
+    background: linear-gradient(90deg, var(--green) 0 50%, var(--yellow) 50% 75%, var(--blue) 75%);
+  }
 `;
 
 const Bar = styled.div`
@@ -15,7 +22,7 @@ const Bar = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: var(--s-4);
-  height: var(--header-h);
+  height: calc(var(--header-h) - 4px);
 `;
 
 const Brand = styled.a`
@@ -28,30 +35,33 @@ const Brand = styled.a`
   &:hover { color: var(--text); }
 `;
 
-// Chip claro: as letras pretas do logo somem no fundo escuro.
+// $chip: fundo branco atrás do logo (no rodapé escuro as letras pretas sumiriam).
 const BrandLogo = styled.img`
   width: auto;
-  height: 40px;
-  padding: 4px 6px;
-  background: #FFFFFF;
-  border-radius: var(--radius-sm);
+  height: 42px;
+  ${({ $chip }) => $chip && `
+    height: 40px;
+    padding: 4px 6px;
+    background: #FFFFFF;
+    border-radius: var(--radius-sm);
+  `}
 `;
 
+// Marca no padrão do site da matriz: "GFTEAM" em Poppins bold.
 const BrandName = styled.span`
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-weight: 700;
   font-size: 1.375rem;
-  letter-spacing: .01em;
+  letter-spacing: -.02em;
   text-transform: uppercase;
   line-height: 1;
   color: var(--text);
   small {
     display: block;
-    margin-top: 3px;
-    font-family: var(--font);
+    margin-top: 4px;
     font-size: .6875rem;
     font-weight: 600;
-    letter-spacing: .14em;
+    letter-spacing: .12em;
     color: var(--text-muted);
   }
 `;
@@ -71,8 +81,8 @@ const Nav = styled.nav`
     font-size: var(--fs-sm);
     font-weight: 500;
     transition: color var(--dur), background var(--dur);
-    &:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
-    &[aria-current] { color: var(--yellow); }
+    &:hover { color: var(--text); background: var(--hover); }
+    &[aria-current] { color: var(--accent); font-weight: 600; }
   }
   > a[data-cta] { margin-left: var(--s-3); }
   @media (max-width: 1100px) { display: none; }
@@ -90,7 +100,7 @@ const MenuButton = styled.button`
   background: none;
   color: var(--text);
   cursor: pointer;
-  &:hover { background: rgba(255, 255, 255, .06); }
+  &:hover { background: var(--hover); }
   @media (max-width: 1100px) { display: inline-flex; }
 `;
 
@@ -117,7 +127,7 @@ const MobileNav = styled.nav`
       text-transform: uppercase;
       letter-spacing: .01em;
       border-bottom: 1px solid var(--border);
-      &[aria-current] { color: var(--yellow); }
+      &[aria-current] { color: var(--accent); }
     }
     a[href^="http"] { margin-top: var(--s-5); }
   }

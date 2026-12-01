@@ -80,7 +80,7 @@ const Numbers = styled.dl`
     flex-direction: column-reverse;
     justify-content: flex-end;
     padding-top: var(--s-4);
-    border-top: 2px solid var(--yellow);
+    border-top: 3px solid var(--accent-line);
   }
   dd {
     margin: 0;

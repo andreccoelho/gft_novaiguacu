@@ -5,7 +5,7 @@ import Foto from "../Foto/Foto";
 import { FEMININO, WHATSAPP_FEMININO_URL } from "../../data/site";
 
 const Feminino = () => (
-  <Section id="feminino">
+  <Section id="feminino" $dark>
     <Wrap>
       <Grid className="reveal">
         <div>

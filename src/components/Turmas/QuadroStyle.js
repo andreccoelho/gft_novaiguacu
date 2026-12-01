@@ -32,7 +32,7 @@ const Hora = styled.span`
   font-size: 1.625rem;
   font-weight: 700;
   line-height: 1;
-  color: ${({ $vazia }) => ($vazia ? "var(--text-subtle)" : "var(--yellow)")};
+  color: ${({ $vazia }) => ($vazia ? "var(--text-subtle)" : "var(--accent)")};
 `;
 
 const Nome = styled.span`
@@ -58,7 +58,7 @@ const Dia = styled.span`
   font-size: .75rem;
   line-height: 1;
   font-weight: ${({ $ativo }) => ($ativo ? 700 : 500)};
-  background: ${({ $ativo }) => ($ativo ? "var(--blue-strong)" : "transparent")};
+  background: ${({ $ativo }) => ($ativo ? "var(--info-strong)" : "transparent")};
   color: ${({ $ativo }) => ($ativo ? "#FFFFFF" : "var(--text-subtle)")};
   box-shadow: ${({ $ativo }) => ($ativo ? "none" : "inset 0 0 0 1px var(--border)")};
 `;
@@ -68,8 +68,8 @@ const Selo = styled.span`
   justify-self: start;
   padding: 5px var(--s-3);
   border-radius: var(--radius-pill);
-  background: var(--blue-soft);
-  color: var(--blue);
+  background: var(--info-soft);
+  color: var(--info);
   font-size: .75rem;
   font-weight: 700;
   line-height: 1.2;

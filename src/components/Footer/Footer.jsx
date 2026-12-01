@@ -46,12 +46,12 @@ const Legal = styled.div`
 `;
 
 const Footer = () => (
-  <Bottom>
+  <Bottom className="tema-escuro">
     <Wrap>
       <Row>
         <div>
           <Identity>
-            <BrandLogo src="imagens/logo-160.webp" alt="" width="160" height="102" loading="lazy" />
+            <BrandLogo $chip src="imagens/logo-160.webp" alt="" width="160" height="102" loading="lazy" />
             <BrandName>GFTeam<small>Nova Iguaçu</small></BrandName>
           </Identity>
           <p>Jiu-Jitsu e Muay Thai no {BAIRRO}. Força, disciplina, união e transformação desde 2008.</p>

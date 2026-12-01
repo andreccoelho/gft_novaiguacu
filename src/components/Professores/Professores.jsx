@@ -8,7 +8,7 @@ const VISIVEIS = 3;
 const Titulos = ({ itens }) => <ul>{itens.map((t) => <li key={t}>{t}</li>)}</ul>;
 
 const Professores = () => (
-  <Section id="professores" $alt>
+  <Section id="professores">
     <Wrap>
       <SectionHead className="reveal">
         <div>

@@ -19,7 +19,7 @@ const Score = styled.p`
 `;
 
 const Stars = styled.span`
-  color: var(--yellow);
+  color: var(--star);
   font-size: 1.0625rem;
   letter-spacing: 2px;
   line-height: 1;

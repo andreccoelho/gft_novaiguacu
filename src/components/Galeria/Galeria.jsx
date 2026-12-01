@@ -5,7 +5,7 @@ import Foto from "../Foto/Foto";
 import { GALERIA, INSTAGRAM_URL } from "../../data/site";
 
 const Galeria = () => (
-  <Section id="galeria">
+  <Section id="galeria" $alt>
     <Wrap>
       <SectionHead className="reveal">
         <div>

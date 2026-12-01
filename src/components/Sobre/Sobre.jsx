@@ -5,7 +5,7 @@ import Foto from "../Foto/Foto";
 import { SOBRE, HISTORIA, DIFERENCIAIS, NUMEROS } from "../../data/site";
 
 const Sobre = () => (
-  <Section id="sobre">
+  <Section id="sobre" $alt>
     <Wrap>
       <Grid className="reveal">
         <Figure>

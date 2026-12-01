@@ -47,7 +47,7 @@ const Body = styled.div`
     font-weight: 600;
     letter-spacing: .12em;
     text-transform: uppercase;
-    color: var(--yellow);
+    color: var(--accent);
     line-height: 1.5;
   }
   h3 { ${display} font-size: 2rem; margin-top: var(--s-1); }
@@ -72,7 +72,7 @@ const Body = styled.div`
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--yellow);
+      background: var(--accent);
     }
   }
 
@@ -81,7 +81,7 @@ const Body = styled.div`
   blockquote {
     margin: 0 0 var(--s-3);
     padding-left: var(--s-3);
-    border-left: 2px solid var(--yellow);
+    border-left: 3px solid var(--accent-line);
     font-size: var(--fs-sm);
     font-style: italic;
     color: var(--text-muted);
@@ -101,8 +101,8 @@ const Belts = styled.div`
     font-size: var(--fs-xs);
     font-weight: 600;
     line-height: 1.5;
-    background: #0A0D0B;
-    color: var(--text);
+    background: var(--ink);
+    color: #FFFFFF;
     box-shadow: inset 0 0 0 1px var(--border-strong);
   }
   span + span {
