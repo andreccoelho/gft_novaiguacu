@@ -46,7 +46,6 @@ O script gera versões AVIF e WebP em 480, 800 e 1200 px em `public/imagens/foto
 
 ## Pendências (marcadas com `TODO` no código)
 
-- Endereço completo: libera o mapa e o "Como chegar" exato (`src/data/site.js`, `public/index.html`)
 - Horário de fechamento e se abre aos sábados (`src/data/site.js`, JSON-LD em `public/index.html`)
 - Planos e valores
 - Demais professores e monitores

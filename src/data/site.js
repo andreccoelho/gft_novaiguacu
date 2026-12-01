@@ -6,9 +6,8 @@
 // Número com DDI e DDD, só dígitos.
 export const WHATSAPP = "5521998010627";
 
-// TODO: endereço completo (rua, número, CEP). Quando preenchido, o mapa aparece
-// no Contato e o botão "Como chegar" aponta direto para ele.
-export const ENDERECO = "";
+// Com o endereço preenchido, o mapa aparece no Contato e o "Como chegar" aponta para ele.
+export const ENDERECO = "Av. Abílio Augusto Távora, 3264, Sobreloja 101 – Jardim Alvorada, Nova Iguaçu – RJ, 26265-090";
 export const BAIRRO = "Jardim Alvorada, Nova Iguaçu – RJ";
 
 // Primeira turma às 7h e última às 21h (ver CATEGORIAS).
@@ -26,7 +25,8 @@ export const WHATSAPP_FEMININO_URL = whatsappUrl("Olá! Vim pelo site e quero ag
 
 const turmaMsg = (turma) => `Olá! Vim pelo site e quero agendar uma aula experimental de ${turma} na GFTeam Nova Iguaçu.`;
 
-const LOCAL = ENDERECO || `GFTeam Nova Iguaçu, ${BAIRRO}`;
+// O nome da academia na busca faz o Maps abrir a ficha dela (com fotos e avaliações).
+const LOCAL = `GFTeam Nova Iguaçu, ${ENDERECO || BAIRRO}`;
 export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(LOCAL)}`;
 export const MAPS_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(LOCAL)}&output=embed`;
 

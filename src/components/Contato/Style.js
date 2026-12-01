@@ -29,10 +29,12 @@ const Ctas = styled.div`
 const MapBox = styled.iframe`
   display: block;
   width: 100%;
-  height: 320px;
+  height: 340px;
   margin-top: var(--s-5);
-  border: 0;
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
+  background: var(--surface);
+  @media (max-width: 600px) { height: 280px; }
 `;
 
 const Cards = styled.div`
