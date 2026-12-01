@@ -38,7 +38,7 @@ export const NAV = [
 ];
 
 export const HERO_STATS = [
-  { valor: "2014", label: "Fundação" },
+  { valor: "2008", label: "Fundação" },
   { valor: "150+", label: "Alunos ativos" },
   { valor: "4", label: "Faixas-pretas formadas" },
   { valor: "2½ anos", label: "Idade mínima" },

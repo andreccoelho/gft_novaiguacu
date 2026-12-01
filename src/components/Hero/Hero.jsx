@@ -14,7 +14,7 @@ const Hero = () => (
       <Wrap>
         <Column>
           <Copy>
-            <p className="eyebrow">Nova Iguaçu · desde 2014</p>
+            <p className="eyebrow">Nova Iguaçu · desde 2008</p>
             <h1 className="sr-only">GFTeam Nova Iguaçu</h1>
             <p className="sub">Aulas com Valéria e Matheus Dantas, mãe e filho, faixas-pretas.</p>
             <Ctas>

@@ -1,5 +1,5 @@
 import { Grid, Figure, Badge, Text, More, Highlights, Highlight, IconBox, Numbers } from "./Style";
-import { Section, Wrap, Eyebrow, H2 } from "../UI/Style";
+import { Section, Wrap, Eyebrow } from "../UI/Style";
 import Icon from "../Icon/Icon";
 import { HISTORIA, DIFERENCIAIS, NUMEROS, foto } from "../../data/site";
 
@@ -13,15 +13,14 @@ const Sobre = () => (
             alt="Valéria e Matheus Dantas, mãe e filho, em evento da GFTeam diante do painel com o logo da equipe"
             loading="lazy"
           />
-          <Badge><strong>06.06.2014</strong><span>Fundação da unidade</span></Badge>
+          <Badge><strong>Desde 2008</strong><span>No Jardim Alvorada desde 2012</span></Badge>
         </Figure>
 
         <Text>
           <Eyebrow>Sobre a academia</Eyebrow>
-          <H2>Cuidamos de pessoas, não só de atletas</H2>
-          <p className="big">
-            Tudo começou em 2014, com um propósito que ia muito além de formar competidores:
-            desenvolver pessoas através do esporte.
+          <p>
+            Tudo começou em 2008, com um propósito que ia muito além de formar competidores:
+            desenvolver pessoas através do esporte. Desde 2012, estamos localizados no bairro Jardim Alvorada.
           </p>
           <p>
             O verdadeiro resultado está na criança que ganha confiança, no jovem que encontra disciplina
@@ -30,7 +29,7 @@ const Sobre = () => (
           <More>
             <summary>Ler história completa</summary>
             {HISTORIA.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
-            <p><strong>De 2014 até hoje, construímos muito mais do que uma equipe.</strong></p>
+            <p><strong>De 2008 até hoje, construímos muito mais do que uma equipe.</strong></p>
           </More>
         </Text>
       </Grid>

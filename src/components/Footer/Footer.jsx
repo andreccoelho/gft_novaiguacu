@@ -54,7 +54,7 @@ const Footer = () => (
             <LogoBox><img src="imagens/logo.png" alt="" width="528" height="337" /></LogoBox>
             <BrandName $light>GFTeam<small>Nova Iguaçu</small></BrandName>
           </Identity>
-          <p>Força, disciplina, união e transformação. Desde 2014.</p>
+          <p>Força, disciplina, união e transformação. Desde 2008.</p>
         </div>
         <nav aria-label="Rodapé">
           {NAV.map((n) => <a key={n.id} href={`#${n.id}`}>{n.label}</a>)}
