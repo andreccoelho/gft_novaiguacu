@@ -92,9 +92,7 @@ export const PROFESSORES = [
     alt: "Professora Valéria Dantas, faixa-preta, de kimono branco GFTeam",
     faixa: "Faixa-preta 3º grau",
     tempo: "19 anos de Jiu-Jitsu",
-    // TODO: confirmar se "2x campeã Sul-Americana" e "2x Sul-Americano IBJJF" são títulos diferentes
-    // (na planilha um estava em inglês e o outro em português).
-    titulos: ["3x campeã Pan-Americana IBJJF", "1x UAEJJF", "2x campeã Sul-Americana IBJJF", "2x Sul-Americano IBJJF", "3x campeã Brasileira CBJJO"],
+    titulos: ["3x campeã Pan-Americana IBJJF", "1x UAEJJF", "2x campeã Sul-Americana IBJJF", "3x campeã Brasileira CBJJO"],
     foco: "Forma pessoas pelo esporte desde a primeira infância, preparando crianças, jovens e adultos para a vida dentro e fora do tatame.",
     frase: "Seja muito bem-vindo ao nosso tatame! Aqui você será acolhido, respeitado e terá seu espaço para aprender no seu tempo. Vamos juntos, passo a passo, descobrir tudo o que o Jiu-Jitsu pode transformar em você.",
   },

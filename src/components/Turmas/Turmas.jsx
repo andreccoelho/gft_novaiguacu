@@ -85,7 +85,6 @@ const Turmas = () => {
           </Panel>
         ))}
 
-        {/* TODO: planos e valores (adicionar quando a academia informar) */}
       </Wrap>
     </Section>
   );

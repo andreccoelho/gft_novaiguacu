@@ -48,7 +48,5 @@ O script gera versões AVIF e WebP em 480, 800 e 1200 px em `public/imagens/foto
 ## Pendências (marcadas com `TODO` no código)
 
 - Horário de fechamento e se abre aos sábados (`src/data/site.js`, JSON-LD em `public/index.html`)
-- Planos e valores
 - Demais professores e monitores
-- Confirmar títulos da professora Valéria (possível duplicata do Sul-Americano)
 - Vídeos curtos para a galeria
