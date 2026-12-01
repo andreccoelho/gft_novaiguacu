@@ -1,9 +1,7 @@
 import styled from "styled-components";
-import { temaEscuro } from "../../styles/temas";
 
-// O hero fica no tema escuro; o resto da página é claro.
+// Hero no tema claro, como o resto da página: a foto se dissolve no fundo branco.
 const HeroSection = styled.section`
-  ${temaEscuro}
   position: relative;
   display: flex;
   align-items: center;
