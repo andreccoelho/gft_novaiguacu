@@ -10,9 +10,12 @@ export const WHATSAPP = "5521998010627";
 export const ENDERECO = "Av. Abílio Augusto Távora, 3264, Sobreloja 101 – Jardim Alvorada, Nova Iguaçu – RJ, 26265-090";
 export const BAIRRO = "Jardim Alvorada, Nova Iguaçu – RJ";
 
-// Primeira turma às 7h e última às 21h (ver CATEGORIAS).
-// TODO: confirmar o horário em que a academia fecha e se abre aos sábados.
-export const FUNCIONAMENTO = "Segunda a sexta · turmas das 7h às 21h";
+// Horário de atendimento. Se mudar, atualize também o JSON-LD e o noscript em public/index.html.
+export const ATENDIMENTO = [
+  { dias: "Segunda a sexta", curto: "Seg. a sex.", horas: "8h às 22h" },
+  { dias: "Sábado", horas: "9h às 15h" },
+  { dias: "Domingo", horas: "Fechado" },
+];
 
 export const INSTAGRAM_USER = "gfteam_novaiguacu";
 export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_USER}/`;

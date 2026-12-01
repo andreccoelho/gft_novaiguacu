@@ -74,6 +74,15 @@ const ContactCard = styled.a`
   .go { color: var(--text-subtle); transition: transform var(--dur), color var(--dur); }
   b { display: block; font-size: var(--fs-sm); font-weight: 600; }
   small { display: block; color: var(--text-muted); font-size: var(--fs-sm); }
+  /* Linhas do horário de atendimento: dia à esquerda, hora alinhada ao lado. */
+  .linha { display: grid; grid-template-columns: minmax(0, 9.5em) auto; gap: var(--s-3); white-space: nowrap; }
+  .curto { display: none; }
+  /* Celular: o cartão é estreito, então "Segunda a sexta" vira "Seg. a sex.". */
+  @media (max-width: 480px) {
+    .linha { grid-template-columns: minmax(0, 6.5em) auto; }
+    .longo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    .curto { display: inline; }
+  }
 `;
 
 export { Grid, Intro, Ctas, MapBox, Cards, ContactCard };

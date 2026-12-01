@@ -3,7 +3,7 @@ import { Section, Wrap, Eyebrow, H2, Lead, Button } from "../UI/Style";
 import Icon from "../Icon/Icon";
 import {
   WHATSAPP_URL, WHATSAPP_LABEL, INSTAGRAM_URL, INSTAGRAM_USER,
-  ENDERECO, BAIRRO, MAPS_URL, MAPS_EMBED_URL, FUNCIONAMENTO,
+  ENDERECO, BAIRRO, MAPS_URL, MAPS_EMBED_URL, ATENDIMENTO,
 } from "../../data/site";
 
 const externo = { target: "_blank", rel: "noopener noreferrer" };
@@ -41,7 +41,18 @@ const Contato = () => (
           <Item icone="whatsapp" titulo="WhatsApp" texto={WHATSAPP_LABEL} href={WHATSAPP_URL} />
           <Item icone="instagram" titulo="Instagram" texto={`@${INSTAGRAM_USER}`} href={INSTAGRAM_URL} />
           <Item icone="pin" titulo="Endereço" texto={ENDERECO || BAIRRO} href={MAPS_URL} />
-          <Item icone="relogio" titulo="Funcionamento" texto={FUNCIONAMENTO} />
+          <Item
+            icone="relogio"
+            titulo="Atendimento"
+            texto={ATENDIMENTO.map((a) => (
+              <span key={a.dias} className="linha">
+                {a.curto
+                  ? <span><span className="longo">{a.dias}</span><span className="curto" aria-hidden="true">{a.curto}</span></span>
+                  : <span>{a.dias}</span>}
+                <span>{a.horas}</span>
+              </span>
+            ))}
+          />
         </Cards>
       </Grid>
 
