@@ -3,8 +3,8 @@
 // Itens marcados com TODO ainda precisam ser preenchidos.
 // =====================================================================
 
-// TODO: número com DDI e DDD, só dígitos. Ex.: "5521999999999"
-export const WHATSAPP = "";
+// Número com DDI e DDD, só dígitos.
+export const WHATSAPP = "5521998010627";
 // TODO: endereço completo da academia
 export const ENDERECO = "";
 
@@ -15,7 +15,9 @@ const MSG = "Olá! Vim pelo site e quero agendar uma aula experimental na GFTeam
 export const WHATSAPP_URL = WHATSAPP
   ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MSG)}`
   : `https://wa.me/?text=${encodeURIComponent(MSG)}`;
-export const WHATSAPP_LABEL = WHATSAPP ? `+${WHATSAPP}` : "Enviar mensagem";
+export const WHATSAPP_LABEL = WHATSAPP
+  ? WHATSAPP.replace(/^55(\d{2})(\d{4,5})(\d{4})$/, "($1) $2-$3")
+  : "Enviar mensagem";
 
 const MSG_FEMININA = "Olá! Vim pelo site e quero saber mais sobre o Jiu-Jitsu feminino na GFTeam Nova Iguaçu.";
 export const WHATSAPP_FEMININO_URL = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MSG_FEMININA)}`;
