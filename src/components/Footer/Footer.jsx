@@ -6,7 +6,7 @@ import { NAV, INSTAGRAM_URL, WHATSAPP_URL, BAIRRO } from "../../data/site";
 const Bottom = styled.footer`
   padding: var(--s-7) 0 calc(var(--s-9) + var(--s-2));
   border-top: 1px solid var(--border);
-  background: #0B0F0D;
+  background: #222A26;
   color: var(--text-muted);
   font-size: var(--fs-sm);
   a { color: var(--text-muted); text-decoration: none; }

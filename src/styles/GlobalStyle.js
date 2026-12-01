@@ -11,7 +11,7 @@ const GlobalStyle = createGlobalStyle`
     --yellow: #FFCB05;
     --blue: #0088CB;
     --red: #ED1C24;
-    --ink: #111714;
+    --ink: #242C28;                     /* grafite: mais suave que preto puro sobre o branco */
     --pink: #FF7AB6;
     --pink-soft: rgba(255, 122, 182, .14);
     --whatsapp: #25D366;
@@ -54,9 +54,9 @@ const GlobalStyle = createGlobalStyle`
     --radius: 14px;
     --radius-lg: 20px;
     --radius-pill: 999px;
-    --shadow-sm: 0 1px 2px rgba(17, 23, 20, .08);
-    --shadow: 0 8px 24px rgba(17, 23, 20, .12);
-    --shadow-lg: 0 18px 48px rgba(17, 23, 20, .22);
+    --shadow-sm: 0 1px 2px rgba(36, 44, 40, .08);
+    --shadow: 0 8px 24px rgba(36, 44, 40, .12);
+    --shadow-lg: 0 18px 48px rgba(36, 44, 40, .2);
 
     /* Movimento. */
     --ease: cubic-bezier(.2, .7, .2, 1);
