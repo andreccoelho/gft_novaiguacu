@@ -1,0 +1,188 @@
+{
+  "aluno-kids": {
+    "w": 900,
+    "h": 1600,
+    "larguras": [
+      480,
+      800,
+      900
+    ]
+  },
+  "campeonato-medalhas": {
+    "w": 1200,
+    "h": 1600,
+    "larguras": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "evento-graduacao": {
+    "w": 1600,
+    "h": 900,
+    "larguras": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "faixas-pretas": {
+    "w": 900,
+    "h": 1600,
+    "larguras": [
+      480,
+      800,
+      900
+    ]
+  },
+  "hero-valeria-matheus": {
+    "w": 1066,
+    "h": 1300,
+    "larguras": [
+      480,
+      800,
+      1066
+    ]
+  },
+  "matheus-ensinando": {
+    "w": 1035,
+    "h": 1600,
+    "larguras": [
+      480,
+      800,
+      1035
+    ]
+  },
+  "muay-thai": {
+    "w": 900,
+    "h": 1600,
+    "larguras": [
+      480,
+      800,
+      900
+    ]
+  },
+  "prof-matheus": {
+    "w": 501,
+    "h": 992,
+    "larguras": [
+      480,
+      501
+    ]
+  },
+  "prof-valeria": {
+    "w": 479,
+    "h": 992,
+    "larguras": [
+      479
+    ]
+  },
+  "treino-rola": {
+    "w": 1280,
+    "h": 853,
+    "larguras": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "turma-adulto-2": {
+    "w": 900,
+    "h": 1600,
+    "larguras": [
+      480,
+      800,
+      900
+    ]
+  },
+  "turma-adulto-3": {
+    "w": 960,
+    "h": 1280,
+    "larguras": [
+      480,
+      800,
+      960
+    ]
+  },
+  "turma-adulto": {
+    "w": 1600,
+    "h": 1269,
+    "larguras": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "turma-baby-infantil": {
+    "w": 1600,
+    "h": 988,
+    "larguras": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "turma-feminina": {
+    "w": 900,
+    "h": 1600,
+    "larguras": [
+      480,
+      800,
+      900
+    ]
+  },
+  "turma-infantil-juvenil": {
+    "w": 1200,
+    "h": 1600,
+    "larguras": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "turma-infantil-valeria": {
+    "w": 900,
+    "h": 1600,
+    "larguras": [
+      480,
+      800,
+      900
+    ]
+  },
+  "turma-nogi": {
+    "w": 1600,
+    "h": 900,
+    "larguras": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "turma-teen": {
+    "w": 1534,
+    "h": 1600,
+    "larguras": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "valeria-matheus-evento": {
+    "w": 1170,
+    "h": 1504,
+    "larguras": [
+      480,
+      800,
+      1170
+    ]
+  },
+  "valeria-matheus-logo": {
+    "w": 1066,
+    "h": 1600,
+    "larguras": [
+      480,
+      800,
+      1066
+    ]
+  }
+}
