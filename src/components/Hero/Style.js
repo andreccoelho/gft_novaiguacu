@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { display } from "../UI/Style";
 
 const HeroSection = styled.section`
   position: relative;
@@ -69,13 +68,6 @@ const Copy = styled.div`
     letter-spacing: .12em;
     color: var(--green-l);
     margin: 0 0 10px;
-  }
-
-  h1 {
-    ${display}
-    font-size: clamp(26px, 3.2vw, 42px);
-    line-height: 1.12;
-    text-wrap: balance;
   }
 
   p.sub {
